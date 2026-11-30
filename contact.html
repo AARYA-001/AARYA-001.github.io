@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Contact — AARYA®</title>
+<meta name="description" content="Get in touch with AARYA.">
+<meta name="theme-color" content="#ff0808">
+<style>html,body{background:#ff0808}</style>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.curtain{display:none}</style></noscript>
+<style>
+  /* ---------- big email ---------- */
+  .mail { display: flex; align-items: center; gap: clamp(14px, 2vw, 36px); flex-wrap: wrap; }
+  .mail-link { position: relative; font-family: var(--display); font-size: clamp(26px, 4.8vw, 84px); line-height: 1; text-transform: uppercase; letter-spacing: -.012em; overflow-wrap: anywhere; padding-bottom: .06em;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% .04em no-repeat; transition: background-size .7s var(--ease); }
+  html.hov .mail-link:hover,
+  .mail-link:focus-visible { background-size: 0 .04em; background-position: 100% 100%; }
+  .copy { position: relative; overflow: hidden; min-width: 7.5em; height: 44px; padding: 0 20px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--hair); font-size: var(--s); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: background .3s, color .3s; }
+  html.hov .copy:hover { background: var(--fg); color: var(--bg); }
+  .copy span { display: block; transition: transform .5s var(--ease); }
+  .copy span + span { position: absolute; inset: 0; display: grid; place-items: center; transform: translateY(110%); }
+  .copy.ok span:first-child { transform: translateY(-110%); }
+  .copy.ok span + span { transform: none; }
+
+  /* ---------- body: info + form ---------- */
+  .cx { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 120px); padding: calc(130 * var(--u)) var(--pad) calc(150 * var(--u)); border-top: 1px solid var(--hair); }
+  .info { display: flex; flex-direction: column; gap: calc(54 * var(--u)); }
+  .info .lbl { opacity: .7; margin-bottom: 12px; display: block; }
+  .info .big { font-family: var(--display); font-size: clamp(22px, 2.3vw, 36px); line-height: 1.05; text-transform: uppercase; }
+  .info ul li { border-top: 1px solid var(--hair); }
+  .info ul li:last-child { border-bottom: 1px solid var(--hair); }
+  .info ul a { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; font-family: var(--display); font-size: clamp(20px, 1.9vw, 30px); text-transform: uppercase; line-height: 1; transition: padding .5s var(--ease), background .3s, color .3s; }
+  html.hov .info ul a:hover { padding-inline: 14px; background: var(--fg); color: var(--bg); }
+  .info ul svg { width: 12px; height: 12px; }
+
+  .form h2 { margin-bottom: calc(40 * var(--u)); }
+  .form .group { margin-bottom: calc(36 * var(--u)); }
+  .form .group > .lbl { display: block; opacity: .7; margin-bottom: 14px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(36 * var(--u)); }
+  .fields .fld.full { grid-column: 1 / -1; }
+  .send-row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: calc(40 * var(--u)); }
+  .send-row .note { font-size: var(--xs); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; opacity: .7; max-width: 30ch; }
+
+  .done { text-align: left; padding-top: 10px; }
+  .done .tick { color: var(--fg); margin-bottom: 28px; }
+  .done h2 { font-size: clamp(40px, 5.6vw, 92px); margin: 0 0 22px -.03em; }
+  .done p { max-width: 40ch; line-height: 1.55; }
+  .done .demo { margin-top: 22px; font-size: var(--xs); letter-spacing: .05em; text-transform: uppercase; font-weight: 600; padding: 10px 14px; border: 1px dashed var(--hair); display: inline-block; }
+  .done[hidden], .form-wrap[hidden], .demo[hidden] { display: none; }
+
+  @media (max-width: 899px) { .cx { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) { .fields { grid-template-columns: 1fr; } }
+  /* phone-fixes */
+  @media (max-width: 767px) { .ph-title { --tsz: 17.5vw !important; } .mail-link { font-size: clamp(26px, 8.4vw, 44px); } }
+  @media (pointer: coarse) { .mail-link { padding-block: 8px; } }
+</style>
+</head>
+<body data-page="contact">
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="ct">Contact</b></div>
+
+<main id="top">
+  <section class="ph">
+    <div class="ph-top">
+      <p class="eyebrow hide-s" data-in>Open for select projects</p>
+      <p class="eyebrow" data-in>(05 — Contact)</p>
+    </div>
+    <h1 class="disp ph-title" style="--tsz: clamp(56px, min(12.4vw, 28vh), 230px); margin-bottom: 0" data-split data-load>LET'S TALK</h1>
+    <div class="ph-bot" style="flex-direction:column; align-items:flex-start; gap:22px">
+      <span class="hl"></span>
+      <p class="lbl dim" data-in style="max-width:none">Write to me at</p>
+      <div class="mail" data-in>
+        <a class="mail-link" id="mail" href="mailto:aaryajadhav5444@gmail.com">aaryajadhav5444<wbr>@gmail.com</a>
+        <button class="copy" id="copy" type="button" aria-label="Copy email address"><span>Copy</span><span aria-hidden="true">Copied ✓</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cx">
+    <aside class="info" aria-label="Details">
+      <div data-reveal><span class="lbl">Based in</span><p class="big">India<br><span data-clock>--:-- IST</span></p></div>
+      <div data-reveal><span class="lbl">Reply time</span><p class="big">Within 2 working days</p></div>
+      <div data-reveal><span class="lbl">Elsewhere</span>
+        <ul>
+          <li><a class="soc" href="https://www.instagram.com/_aarya__96" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></a></li>
+          <li><a class="soc" href="https://www.linkedin.com/in/aaryajadhav01" target="_blank" rel="noopener noreferrer">LinkedIn <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></a></li>
+          <li><a class="soc" href="https://github.com/AARYA-001" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="form">
+      <div class="form-wrap" id="formWrap">
+        <h2 class="disp h2" style="font-size:clamp(36px,4.6vw,80px)" data-split>TELL ME MORE</h2>
+        <!-- Messages are sent to Formspree. To change where they go, edit data-endpoint. -->
+        <form id="cf" novalidate data-endpoint="https://formspree.io/f/meagwyqz">
+          <div class="group" data-reveal>
+            <span class="lbl" id="need">I need help with</span>
+            <div class="chips" role="group" aria-labelledby="need">
+              <label class="chip"><input type="checkbox" name="svc" value="Web design"><span>Web design</span></label>
+              <label class="chip"><input type="checkbox" name="svc" value="Development"><span>Development</span></label>
+              <label class="chip"><input type="checkbox" name="svc" value="Branding"><span>Branding</span></label>
+              <label class="chip"><input type="checkbox" name="svc" value="Motion &amp; 3D"><span>Motion &amp; 3D</span></label>
+              <label class="chip"><input type="checkbox" name="svc" value="Something else"><span>Something else</span></label>
+            </div>
+          </div>
+          <div class="fields" data-reveal>
+            <label class="fld"><input name="name" type="text" placeholder=" " autocomplete="name" required><span>Your name</span><i></i></label>
+            <label class="fld"><input name="email" type="email" placeholder=" " autocomplete="email" required><span>Your email</span><i></i></label>
+            <label class="fld full"><textarea name="message" rows="4" placeholder=" " required></textarea><span>Tell me about your project</span><i></i></label>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <div class="send-row" data-reveal>
+            <button class="btn" id="send" type="submit"><span>Send message</span><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></button>
+            <span class="note">I read everything personally.</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <svg class="tick" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M28 50l14 14 27-30"/></svg>
+        <h2 class="disp" id="doneTitle">Thanks.</h2>
+        <p>Your message is in. I'll get back to you within two working days.</p>
+        <p class="demo" id="demoNote" hidden>Demo form — nothing was sent. Add a form endpoint to contact.html to receive messages.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  const { $, $$ } = Site;
+  const EMAIL = 'aaryajadhav5444@gmail.com';
+  { const m = $('#mail'), at = EMAIL.indexOf('@'); m.href = 'mailto:' + EMAIL; m.textContent = EMAIL.slice(0, at); m.append(document.createElement('wbr'), EMAIL.slice(at)); }  /* on narrow screens it breaks cleanly before the @ */
+
+  /* copy to clipboard */
+  const copyBtn = $('#copy');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(EMAIL); }
+    catch (e) { const t = document.createElement('textarea'); t.value = EMAIL; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
+    copyBtn.classList.add('ok');
+    setTimeout(() => copyBtn.classList.remove('ok'), 1800);
+  });
+
+  /* form */
+  const form = $('#cf'), err = $('#err'), send = $('#send');
+  const isMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  $$('.fld input, .fld textarea').forEach((el) => el.addEventListener('input', () => { el.closest('.fld').classList.remove('bad'); err.textContent = ''; }));
+
+  function fail(field, msg) {
+    field.classList.add('bad'); err.textContent = msg;
+    if (window.gsap && !Site.reduce) gsap.fromTo(field, { x: -8 }, { x: 0, duration: .6, ease: 'elastic.out(1,.25)' });
+    field.querySelector('input,textarea').focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $$('.fld').forEach((f) => f.classList.remove('bad'));
+    const fd = new FormData(form);
+    const name = (fd.get('name') || '').trim(), email = (fd.get('email') || '').trim(), msg = (fd.get('message') || '').trim();
+    if (!name) return fail($('input[name=name]').closest('.fld'), 'Please tell me your name.');
+    if (!isMail(email)) return fail($('input[name=email]').closest('.fld'), 'That email doesn\'t look right.');
+    if (msg.length < 5) return fail($('textarea').closest('.fld'), 'Add a few words about the project.');
+
+    send.disabled = true;
+    const endpoint = form.dataset.endpoint;
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'New message from ' + name + ' (aarya site)', name, email, message: msg, services: fd.getAll('svc').join(', ') }) });
+        if (!res.ok) throw new Error(res.status);
+      } catch (x) { send.disabled = false; err.textContent = 'Something went wrong. Please email me directly instead.'; return; }
+    }
+    $('#demoNote').hidden = !!endpoint;
+    $('#doneTitle').textContent = 'Thanks, ' + name.split(' ')[0] + '.';
+    showDone();
+  });
+
+  function showDone() {
+    const wrap = $('#formWrap'), done = $('#done');
+    if (!window.gsap || Site.reduce) { wrap.hidden = true; done.hidden = false; done.focus(); return; }
+    gsap.to(wrap, { autoAlpha: 0, y: -30, duration: .5, ease: 'power2.in', onComplete: () => {
+      wrap.hidden = true; done.hidden = false;
+      const title = $('#doneTitle'); const chars = Site.splitChars(title);
+      const circ = $('.tick circle', done), tick = $('.tick path', done);
+      const L1 = circ.getTotalLength(), L2 = tick.getTotalLength();
+      gsap.set(circ, { strokeDasharray: L1, strokeDashoffset: L1 });
+      gsap.set(tick, { strokeDasharray: L2, strokeDashoffset: L2 });
+      gsap.set(chars, { yPercent: 118 });
+      gsap.timeline({ onComplete: () => done.focus({ preventScroll: true }) })
+        .to(circ, { strokeDashoffset: 0, duration: .9, ease: 'expo.inOut' })
+        .to(tick, { strokeDashoffset: 0, duration: .5, ease: 'power2.out' }, '-=.2')
+        .to(chars, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: .04 }, '-=.5')
+        .from($$('.done p'), { autoAlpha: 0, y: 18, duration: .7, stagger: .1 }, '-=.6');
+      const top = done.getBoundingClientRect().top + scrollY - 140;
+      if (top < scrollY) scrollTo({ top, behavior: 'smooth' });
+    } });
+  }
+
+  Site.ready(() => {
+    Site.magnetic(send, .25);
+    if (Site.reduce) return;
+    Site.magnetic(copyBtn, .25);
+  });
+})();
+</script>
+</body>
+</html>

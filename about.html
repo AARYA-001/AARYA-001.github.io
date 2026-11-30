@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>About — AARYA®</title>
+<meta name="description" content="About AARYA — independent designer and developer based in India.">
+<meta name="theme-color" content="#ff0808">
+<style>html,body{background:#ff0808}</style>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.curtain{display:none}</style></noscript>
+<style>
+  /* ---------- hero badge ---------- */
+  .badge { position: absolute; right: var(--pad); top: 50%; width: clamp(130px, 17vw, 270px); aspect-ratio: 1; margin-top: calc(var(--head) * -.3); }
+  .badge .spin { position: absolute; inset: 0; animation: spin 22s linear infinite; }
+  .badge svg { width: 100%; height: 100%; overflow: visible; }
+  .badge text { font-family: var(--body); font-size: 14.5px; font-weight: 600; letter-spacing: .12em; fill: var(--fg); text-transform: uppercase; }
+  .badge .core { position: absolute; inset: 24%; border-radius: 50%; overflow: hidden; background: #c40000; }
+  .badge .core img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- statement ---------- */
+  .stmt-wrap { padding: calc(170 * var(--u)) var(--pad) calc(150 * var(--u)); }
+  .stmt-wrap .eyebrow { margin-bottom: calc(40 * var(--u)); }
+  .stmt { font-family: var(--display); font-size: clamp(26px, 3.9vw, 66px); line-height: 1.08; text-transform: uppercase; letter-spacing: -.01em; max-width: 19em; }
+  .stmt .wd { transition: none; }
+
+  /* ---------- availability strip ---------- */
+  .now { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--hair); }
+  .now > div { padding: calc(34 * var(--u)) var(--pad); display: flex; flex-direction: column; gap: 10px; }
+  .now > div + div { border-left: 1px solid var(--hair); }
+  .now .lbl { opacity: .7; }
+  .now .val { font-family: var(--display); font-size: clamp(22px, 2.4vw, 38px); line-height: 1; text-transform: uppercase; display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
+  .pulse { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--fg); }
+  .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--fg); animation: ping 2s var(--ease) infinite; }
+  @keyframes ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+
+  /* ---------- principles ---------- */
+  .pr-list { border-bottom: 1px solid var(--hair); }
+  .pr { position: relative; display: grid; grid-template-columns: 7ch 1.5fr 1fr; gap: 28px; align-items: baseline; padding: calc(44 * var(--u)) 0; border-top: 1px solid var(--hair); cursor: default; }
+  .pr .n { font-size: var(--s); font-weight: 600; }
+  .pr h3 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw, 76px); line-height: .95; text-transform: uppercase; letter-spacing: -.015em; transition: transform .6s var(--ease), color .4s; }
+  .pr p { max-width: 38ch; opacity: .85; line-height: 1.55; }
+  html.hov .pr:hover h3 { transform: translateX(calc(22 * var(--u))); }
+  .pr::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
+  html.hov .pr:hover::after { transform: scaleX(1); }
+
+  /* ---------- toolbox ---------- */
+  .tools { padding: calc(150 * var(--u)) 0 calc(150 * var(--u)); }
+  .tools .sec-head { padding: 0 var(--pad); }
+  .tools .mq { font-family: var(--display); font-size: clamp(40px, 6vw, 100px); line-height: 1.12; text-transform: uppercase; letter-spacing: -.01em; }
+  .tools .mq + .mq { margin-top: calc(10 * var(--u)); }
+
+  @media (max-width: 899px) {
+    .badge { position: relative; right: auto; top: auto; margin: 0 0 24px auto; }
+    .pr { grid-template-columns: 4ch 1fr; }
+    .pr p { grid-column: 2; }
+  }
+  @media (max-width: 767px) {
+    .now { grid-template-columns: 1fr; }
+    .now > div + div { border-left: 0; border-top: 1px solid var(--hair); }
+  }
+  /* phone-fixes */
+  @media (max-width: 767px) { .ph-title { --tsz: 32vw !important; } .stmt-wrap { padding-top: 90px; padding-bottom: 80px; } .tools .mq { font-size: clamp(40px, 13vw, 64px); } }
+</style>
+</head>
+<body data-page="about">
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="ct">About</b></div>
+
+<main id="top">
+  <section class="ph">
+    <div class="ph-top">
+      <p class="eyebrow hide-s" data-in>Designer. Developer. Human.</p>
+      <p class="eyebrow" data-in>(04 — About)</p>
+    </div>
+
+    <div class="badge" data-in aria-hidden="true">
+      <div class="spin">
+        <svg viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text><textPath href="#ring" textLength="505" lengthAdjust="spacing">Designer • Developer • Human • Designer • Developer • Human •</textPath></text></svg>
+      </div>
+      <div class="core"><img src="assets/photo.jpg" alt="" width="139" height="134"></div>
+    </div>
+
+    <h1 class="disp ph-title" style="--tsz: clamp(72px, min(17vw, 34vh), 300px)" data-split data-load>ABOUT</h1>
+    <div class="ph-bot">
+      <span class="hl"></span>
+      <p data-in>Independent designer and developer, based in India.</p>
+      <span class="cue" data-in>Scroll <svg viewBox="0 0 8 9" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 .3v8.5M.4 5.2 4 8.8l3.6-3.6"/></svg></span>
+    </div>
+  </section>
+
+  <section class="stmt-wrap">
+    <p class="eyebrow">(Hello)</p>
+    <p class="stmt" data-split="words">I'm Aarya — an independent designer and developer based in India. I craft digital experiences with character and purpose: websites that feel alive, load fast and are built to last.</p>
+  </section>
+
+  <section class="now" aria-label="Status">
+    <div><span class="lbl">Status</span><span class="val"><i class="pulse"></i>Available</span></div>
+    <div><span class="lbl">Based in</span><span class="val">India</span></div>
+    <div><span class="lbl">Local time</span><span class="val" data-clock>--:-- IST</span></div>
+  </section>
+
+  <section class="sec" aria-label="Principles">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>HOW I THINK</h2>
+      <p class="eyebrow dim" style="max-width:28ch">Three ideas behind every project.</p>
+    </div>
+    <div class="pr-list">
+      <div class="pr"><span class="n">(01)</span><h3>Character first</h3><p>Work should look like someone made it, not like a template did. I look for the one thing that makes a project yours and build around it.</p></div>
+      <div class="pr"><span class="n">(02)</span><h3>Purpose, then polish</h3><p>Every animation, every layout choice has a job. If it doesn't help someone understand, decide or feel something, it goes.</p></div>
+      <div class="pr"><span class="n">(03)</span><h3>Built to move</h3><p>Motion is part of the design, not a coat of paint on top. It's planned from the first sketch and coded to run smoothly on real devices.</p></div>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="Toolbox">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>TOOLBOX</h2>
+      <p class="eyebrow dim" style="max-width:28ch">What I reach for most.</p>
+    </div>
+    <div class="mq" id="mq1" aria-hidden="true"><div class="mq-track">
+      <div class="mq-set"><span>HTML</span><i class="dotm"></i><span class="out">CSS</span><i class="dotm"></i><span>JavaScript</span><i class="dotm"></i><span class="out">React</span><i class="dotm"></i><span>Three.js</span><i class="dotm"></i><span class="out">GSAP</span><i class="dotm"></i></div>
+      <div class="mq-set"><span>HTML</span><i class="dotm"></i><span class="out">CSS</span><i class="dotm"></i><span>JavaScript</span><i class="dotm"></i><span class="out">React</span><i class="dotm"></i><span>Three.js</span><i class="dotm"></i><span class="out">GSAP</span><i class="dotm"></i></div>
+    </div></div>
+    <div class="mq" id="mq2" aria-hidden="true"><div class="mq-track">
+      <div class="mq-set"><span class="out">Figma</span><i class="dotm"></i><span>Typography</span><i class="dotm"></i><span class="out">Prototyping</span><i class="dotm"></i><span>Motion</span><i class="dotm"></i><span class="out">Accessibility</span><i class="dotm"></i><span>Performance</span><i class="dotm"></i></div>
+      <div class="mq-set"><span class="out">Figma</span><i class="dotm"></i><span>Typography</span><i class="dotm"></i><span class="out">Prototyping</span><i class="dotm"></i><span>Motion</span><i class="dotm"></i><span class="out">Accessibility</span><i class="dotm"></i><span>Performance</span><i class="dotm"></i></div>
+    </div></div>
+    <p class="vh">Tools: HTML, CSS, JavaScript, React, Three.js, GSAP, Figma, typography, prototyping, motion, accessibility, performance.</p>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.ready(() => {
+  const { $, $$ } = Site;
+  if (Site.reduce) return;
+
+  /* the ring also turns as you scroll */
+  gsap.to('.badge svg', { rotate: 220, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1 } });
+  gsap.to('.badge .core', { scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* statement: words light up one by one */
+  const words = Site.splitWords($('.stmt'));
+  gsap.fromTo(words, { opacity: .13 }, {
+    opacity: 1, ease: 'none', stagger: .12,
+    scrollTrigger: { trigger: '.stmt', start: 'top 78%', end: 'bottom 52%', scrub: true },
+  });
+
+  /* strip + principles */
+  gsap.from($$('.now > div'), { autoAlpha: 0, y: 30, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.now', start: 'top 88%', once: true } });
+  const prs = $$('.pr');
+  gsap.set(prs, { autoAlpha: 0, y: 50 });
+  ScrollTrigger.batch(prs, { start: 'top 90%', once: true, onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', stagger: .12, overwrite: true }) });
+
+  /* two rows of tools, opposite directions */
+  Site.marquee($('#mq1'), { speed: 80, dir: 1 });
+  Site.marquee($('#mq2'), { speed: 80, dir: -1 });
+});
+</script>
+</body>
+</html>

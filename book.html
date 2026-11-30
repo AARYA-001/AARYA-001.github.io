@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Book a call — AARYA®</title>
+<meta name="description" content="Book a call with AARYA.">
+<meta name="theme-color" content="#ff0808">
+<style>html,body{background:#ff0808}</style>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.curtain{display:none}</style></noscript>
+<style>
+  .ph { min-height: 78vh; min-height: 78svh; }
+
+  /* ---------- scheduler layout ---------- */
+  .bk { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); padding: calc(40 * var(--u)) var(--pad) calc(140 * var(--u)); align-items: start; }
+  .bk-main { position: relative; border: 1px solid var(--hair); border-radius: calc(20 * var(--u)); padding: clamp(22px, 3vw, 48px); min-height: 560px; }
+  .steps-nav { display: flex; gap: clamp(14px, 2.4vw, 36px); margin-bottom: calc(44 * var(--u)); padding-bottom: 18px; border-bottom: 1px solid var(--hair); overflow-x: auto; scrollbar-width: none; }
+  .steps-nav::-webkit-scrollbar { display: none; }
+  .steps-nav button { position: relative; display: flex; gap: 8px; align-items: baseline; font-size: var(--s); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .4; white-space: nowrap; padding: 6px 0; transition: opacity .3s; }
+  .steps-nav button b { font-family: var(--display); font-weight: 400; font-size: 1.4em; letter-spacing: 0; }
+  .steps-nav button.is-on { opacity: 1; }
+  .steps-nav button.is-done { opacity: .75; }
+  .steps-nav button:disabled { cursor: default; }
+  .steps-nav button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -19px; height: 2px; background: var(--fg); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .steps-nav button.is-on::after { transform: scaleX(1); }
+
+  .panels { display: grid; }
+  .pn { grid-area: 1 / 1; visibility: hidden; opacity: 0; display: flex; flex-direction: column; min-width: 0; }
+  .pn.is-on { visibility: visible; opacity: 1; }
+  .pn h2 { font-size: clamp(34px, 4vw, 66px); margin: 0 0 calc(34 * var(--u)) -.03em; outline: 0; }
+  .pn .row-btns { display: flex; gap: 14px; align-items: center; margin-top: auto; padding-top: calc(40 * var(--u)); flex-wrap: wrap; }
+  .hint { font-size: var(--xs); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+
+  /* 1 · duration */
+  .durs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dur { position: relative; cursor: pointer; }
+  .dur input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .dur > span { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; min-height: 170px; padding: 20px; border: 1px solid var(--hair); border-radius: 14px; transition: background .4s, color .4s, border-color .4s, transform .5s var(--ease); }
+  .dur b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 4.2vw, 64px); line-height: .9; }
+  .dur b small { font-family: var(--body); font-size: var(--s); font-weight: 600; letter-spacing: .06em; margin-left: 6px; }
+  .dur em { font-style: normal; font-size: var(--s); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  html.hov .dur:hover > span { border-color: var(--fg); transform: translateY(-4px); }
+  .dur input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .dur input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+  /* 2 · calendar */
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .cal-head .mo { font-family: var(--display); font-size: clamp(22px, 2vw, 30px); text-transform: uppercase; overflow: hidden; line-height: 1.1; }
+  .cal-head .mo span { display: block; }
+  .cal-nav { display: flex; gap: 8px; }
+  .cal-nav button { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--hair); display: grid; place-items: center; transition: background .3s, color .3s; }
+  html.hov .cal-nav button:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+  .cal-nav button:disabled { opacity: .3; cursor: default; }
+  .cal-nav svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal-grid .dow { font-size: var(--xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; text-align: center; padding: 6px 0 10px; }
+  .day { aspect-ratio: 1.15; max-height: 64px; border-radius: 10px; font-size: var(--m); font-weight: 500; font-variant-numeric: tabular-nums; display: grid; place-items: center; box-shadow: inset 0 0 0 1px transparent; transition: background .3s, color .3s, box-shadow .3s, transform .4s var(--ease); }
+  html.hov .day:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--fg); transform: scale(1.06); }
+  .day:disabled { opacity: .26; cursor: default; }
+  .day.blank { visibility: hidden; }
+  .day[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 700; }
+  .day.today { box-shadow: inset 0 0 0 1px var(--hair); }
+
+  /* 3 · slots */
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .slot { padding: 16px 8px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--hair); text-align: center; font-size: var(--m); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; transition: background .3s, color .3s, box-shadow .3s, transform .4s var(--ease); }
+  .slot small { display: block; margin-top: 4px; font-size: var(--xs); font-weight: 500; letter-spacing: .03em; opacity: .7; text-transform: uppercase; }
+  html.hov .slot:hover { box-shadow: inset 0 0 0 1px var(--fg); transform: translateY(-3px); }
+  .slot[aria-pressed="true"] { background: var(--fg); color: var(--bg); box-shadow: none; }
+  .slot[aria-pressed="true"] small { opacity: .8; }
+
+  /* 4 · details + 5 · done */
+  .dform { display: grid; gap: calc(18 * var(--u)); }
+  .dform .fld textarea { min-height: 3.4em; }
+  .done-wrap .tick { margin-bottom: 20px; }
+  .done-wrap h2 { margin-bottom: 18px; }
+  .done-wrap .summary { margin: 18px 0 8px; border-top: 1px solid var(--hair); }
+  .done-wrap .summary div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: var(--s); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+  .done-wrap .summary b { font-weight: 600; text-align: right; }
+  .demo { margin-top: 18px; font-size: var(--xs); letter-spacing: .05em; text-transform: uppercase; font-weight: 600; padding: 10px 14px; border: 1px dashed var(--hair); display: inline-block; }
+  .demo[hidden] { display: none; }
+
+  /* ---------- live summary ---------- */
+  .sum { position: sticky; top: calc(var(--head) + 24px); border-radius: calc(20 * var(--u)); background: var(--fg); color: var(--ink); padding: clamp(22px, 2.6vw, 40px); }
+  .sum h3 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 2.6vw, 42px); line-height: .95; text-transform: uppercase; color: var(--bg); margin-bottom: 8px; }
+  .sum .sub { font-size: var(--xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
+  .sum dl { margin-top: calc(34 * var(--u)); }
+  .sum .li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 15px 0; border-top: 1px solid var(--hair-ink); }
+  .sum dt { font-size: var(--xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; flex: none; }
+  .sum dd { text-align: right; font-weight: 600; font-size: var(--m); overflow: hidden; line-height: 1.3; }
+  .sum dd span { display: block; }
+  .sum dd.empty { opacity: .35; }
+  .sum .li:last-child { border-bottom: 1px solid var(--hair-ink); }
+  .sum .tz { margin-top: 20px; font-size: var(--xs); font-weight: 500; line-height: 1.5; opacity: .7; }
+
+  @media (max-width: 1023px) { .bk { grid-template-columns: minmax(0, 1fr); } .sum { position: relative; top: 0; } }
+  @media (max-width: 767px) { .durs { grid-template-columns: 1fr; } .dur > span { min-height: 0; flex-direction: row; align-items: center; } .slots { grid-template-columns: repeat(3, 1fr); } .bk-main { min-height: 0; } }
+  @media (max-width: 420px) { .slots { grid-template-columns: repeat(2, 1fr); } }
+  /* phone-fixes */
+  @media (pointer: coarse) { .steps-nav button { padding: 13px 0; } }
+  @media (max-width: 400px) { .steps-nav button:not(.is-on) .nm { display: none; } .steps-nav { gap: 22px; } }
+  /* number-only step buttons: widen the tap area without moving anything */
+  @media (pointer: coarse) and (max-width: 400px) { .steps-nav button:not(.is-on)::before { content: ''; position: absolute; inset: 0 -11px; } }
+  @media (max-width: 767px) {
+    .ph-title { --tsz: 15vw !important; }
+    .bk { padding-inline: 12px; gap: 16px; }
+    .bk-main { padding: 18px 16px; }
+    .pn h2 { font-size: clamp(34px, 11vw, 48px); }
+    .cal-grid { gap: 4px; }
+    .sum { padding: 20px; }
+  }
+</style>
+</head>
+<body data-page="book">
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="ct">Book a call</b></div>
+
+<main id="top">
+  <section class="ph">
+    <div class="ph-top">
+      <p class="eyebrow hide-s" data-in>15, 30 or 45 minutes — free</p>
+      <p class="eyebrow" data-in>(06 — Book a call)</p>
+    </div>
+    <h1 class="disp ph-title" style="--tsz: clamp(52px, min(11.6vw, 26vh), 210px)" data-split data-load>BOOK A CALL</h1>
+    <div class="ph-bot">
+      <span class="hl"></span>
+      <p data-in>Pick a length, a day and a time. Takes under a minute.</p>
+      <span class="cue" data-in>Scroll <svg viewBox="0 0 8 9" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 .3v8.5M.4 5.2 4 8.8l3.6-3.6"/></svg></span>
+    </div>
+  </section>
+
+  <section class="bk" aria-label="Booking">
+    <div class="bk-main" id="bk">
+      <div class="steps-nav" id="stepsNav" role="group" aria-label="Steps">
+        <button type="button" data-s="0"><b>01</b> <span class="nm">Length</span></button>
+        <button type="button" data-s="1"><b>02</b> <span class="nm">Day</span></button>
+        <button type="button" data-s="2"><b>03</b> <span class="nm">Time</span></button>
+        <button type="button" data-s="3"><b>04</b> <span class="nm">Details</span></button>
+      </div>
+
+      <div class="panels">
+        <!-- 1 · length -->
+        <section class="pn" data-p="0" aria-labelledby="h0">
+          <h2 class="disp" id="h0" tabindex="-1">How long?</h2>
+          <div class="durs" role="radiogroup" aria-label="Call length">
+            <label class="dur"><input type="radio" name="dur" value="15"><span><b>15<small>MIN</small></b><em>Quick intro</em></span></label>
+            <label class="dur"><input type="radio" name="dur" value="30" checked><span><b>30<small>MIN</small></b><em>Project chat</em></span></label>
+            <label class="dur"><input type="radio" name="dur" value="45"><span><b>45<small>MIN</small></b><em>Deep dive</em></span></label>
+          </div>
+          <div class="row-btns"><button class="btn" type="button" data-go="1"><span>Continue</span><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></button></div>
+        </section>
+
+        <!-- 2 · day -->
+        <section class="pn" data-p="1" aria-labelledby="h1">
+          <h2 class="disp" id="h1" tabindex="-1">Pick a day</h2>
+          <div class="cal-head">
+            <div class="mo" aria-live="polite"><span id="moLabel">—</span></div>
+            <div class="cal-nav">
+              <button type="button" id="prev" aria-label="Previous month"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+              <button type="button" id="next" aria-label="Next month"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-grid" id="cal"></div>
+          <div class="row-btns"><button class="btn ghost" type="button" data-go="0">Back</button><button class="btn" type="button" id="toTime" data-go="2" disabled><span>Continue</span><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></button><span class="hint">Weekdays only</span></div>
+        </section>
+
+        <!-- 3 · time -->
+        <section class="pn" data-p="2" aria-labelledby="h2">
+          <h2 class="disp" id="h2" tabindex="-1">Pick a time</h2>
+          <div class="slots" id="slots" role="group" aria-label="Available times"></div>
+          <div class="row-btns"><button class="btn ghost" type="button" data-go="1">Back</button><button class="btn" type="button" id="toDetails" data-go="3" disabled><span>Continue</span><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></button><span class="hint">Times shown in IST (UTC+5:30)</span></div>
+        </section>
+
+        <!-- 4 · details -->
+        <section class="pn" data-p="3" aria-labelledby="h3">
+          <h2 class="disp" id="h3" tabindex="-1">Your details</h2>
+          <!-- Booking requests are sent to Formspree. To change where they go, edit data-endpoint. -->
+          <form class="dform" id="bf" novalidate data-endpoint="https://formspree.io/f/meagwyqz">
+            <label class="fld"><input name="name" type="text" placeholder=" " autocomplete="name" required><span>Your name</span><i></i></label>
+            <label class="fld"><input name="email" type="email" placeholder=" " autocomplete="email" required><span>Your email</span><i></i></label>
+            <label class="fld"><textarea name="note" rows="2" placeholder=" "></textarea><span>What would you like to talk about? (optional)</span><i></i></label>
+            <p class="err" id="berr" role="alert"></p>
+            <div class="row-btns" style="margin-top:0;padding-top:0"><button class="btn ghost" type="button" data-go="2">Back</button><button class="btn" type="submit" id="confirm"><span>Confirm booking</span><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></button></div>
+          </form>
+        </section>
+
+        <!-- 5 · confirmed -->
+        <section class="pn done-wrap" data-p="4" aria-labelledby="h4">
+          <svg class="tick" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44"/><path d="M28 50l14 14 27-30"/></svg>
+          <h2 class="disp" id="h4" tabindex="-1">You're booked.</h2>
+          <div class="summary" id="doneSum"></div>
+          <p class="demo" id="demoNote" hidden>Demo — nothing was sent. Add a form endpoint to book.html to receive bookings.</p>
+          <div class="row-btns"><a class="btn" id="ics" href="#" download="call-with-aarya.ics"><span>Add to calendar</span><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg></a><button class="btn ghost" type="button" id="again">Book another</button></div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="sum" aria-label="Your booking">
+      <h3>Your call</h3>
+      <p class="sub">With AARYA · Video call</p>
+      <dl>
+        <div class="li"><dt>Length</dt><dd id="s-dur"><span>30 min</span></dd></div>
+        <div class="li"><dt>Day</dt><dd id="s-day" class="empty"><span>—</span></dd></div>
+        <div class="li"><dt>Time (IST)</dt><dd id="s-time" class="empty"><span>—</span></dd></div>
+        <div class="li"><dt>Your time</dt><dd id="s-local" class="empty"><span>—</span></dd></div>
+      </dl>
+      <p class="tz">Your time zone: <span id="tzName">—</span></p>
+    </aside>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  const { $, $$, pad2 } = Site;
+  const motion = () => window.gsap && !Site.reduce;
+
+  /* ------------------------------------------------------------------
+     Settings — edit here
+     ------------------------------------------------------------------ */
+  const SLOT_START = 10 * 60;        // 10:00 IST
+  const SLOT_END   = 18 * 60;        // every call must finish by 18:00 IST
+  const SLOT_STEP  = 30;             // minutes
+  const HORIZON    = 60;             // days ahead
+  const IST_MIN    = 330;            // IST = UTC+5:30
+
+  /* ------------------------------------------------------------------
+     Dates. Calendar days are plain IST dates; slots become real UTC instants.
+     ------------------------------------------------------------------ */
+  const nowIST = new Date(Date.now() + IST_MIN * 60000);
+  const todayUTC = Date.UTC(nowIST.getUTCFullYear(), nowIST.getUTCMonth(), nowIST.getUTCDate());
+  const DAY = 86400000;
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const first = todayUTC + DAY, last = todayUTC + HORIZON * DAY;       // bookable range (tomorrow …)
+  const fmtLocal = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const fmtLocalT = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your local time';
+  $('#tzName').textContent = tz;
+  const tzSame = new Date().getTimezoneOffset() === -IST_MIN;
+
+  const label12 = (mins) => { const h = Math.floor(mins / 60), m = mins % 60; return ((h + 11) % 12 + 1) + ':' + pad2(m) + ' ' + (h < 12 ? 'AM' : 'PM'); };
+  const slotUTC = (dayUTC, mins) => dayUTC + mins * 60000 - IST_MIN * 60000;
+  const dayLabel = (dayUTC) => { const d = new Date(dayUTC); return DOW[(d.getUTCDay() + 6) % 7] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3) + ' ' + d.getUTCFullYear(); };
+
+  const state = { step: 0, dur: 30, day: null, slot: null, month: new Date(first).getUTCMonth(), year: new Date(first).getUTCFullYear() };
+
+  /* ------------------------------------------------------------------
+     Summary panel (values roll in when they change)
+     ------------------------------------------------------------------ */
+  function setSum(id, text, empty) {
+    const dd = $(id), span = dd.firstElementChild;
+    if (span.textContent === text) return;
+    dd.classList.toggle('empty', !!empty);
+    if (!motion()) { span.textContent = text; return; }
+    gsap.to(span, { yPercent: -110, autoAlpha: 0, duration: .25, ease: 'power2.in', onComplete: () => {
+      span.textContent = text;
+      gsap.fromTo(span, { yPercent: 110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .5, ease: 'expo.out' });
+    } });
+  }
+  function refreshSum() {
+    setSum('#s-dur', state.dur + ' min');
+    setSum('#s-day', state.day ? dayLabel(state.day) : '—', !state.day);
+    setSum('#s-time', state.slot !== null ? label12(state.slot) : '—', state.slot === null);
+    if (state.day && state.slot !== null) setSum('#s-local', fmtLocal.format(new Date(slotUTC(state.day, state.slot))), false);
+    else setSum('#s-local', '—', true);
+  }
+
+  /* ------------------------------------------------------------------
+     Steps
+     ------------------------------------------------------------------ */
+  const panels = $$('.pn'), navBtns = $$('#stepsNav button');
+  panels[0].classList.add('is-on');
+  if (motion()) gsap.set(panels.slice(1), { autoAlpha: 0 });
+
+  function paintNav() {
+    navBtns.forEach((b, i) => {
+      b.classList.toggle('is-on', i === state.step);
+      b.classList.toggle('is-done', i < state.step);
+      b.disabled = i > state.step || state.step === 4;
+    });
+    $('#stepsNav').style.visibility = state.step === 4 ? 'hidden' : '';
+  }
+
+  function go(n) {
+    if (n === state.step) return;
+    const from = panels[state.step], to = panels[n], dir = n > state.step ? 1 : -1;
+    state.step = n; paintNav();
+    const finish = () => { const h = $('h2', to); if (h) h.focus({ preventScroll: true }); };
+    if (!motion()) { from.classList.remove('is-on'); to.classList.add('is-on'); finish(); return; }
+    gsap.killTweensOf([from, to]);
+    gsap.to(from, { autoAlpha: 0, x: -40 * dir, duration: .35, ease: 'power2.in', onComplete: () => from.classList.remove('is-on') });
+    to.classList.add('is-on');
+    gsap.fromTo(to, { autoAlpha: 0, x: 40 * dir }, { autoAlpha: 1, x: 0, duration: .7, delay: .3, ease: 'expo.out', onComplete: finish });
+    const kids = $$('.durs .dur, .cal-grid .day, .slots .slot, .dform > *, .summary > div', to);
+    if (kids.length) gsap.from(kids, { autoAlpha: 0, y: 18, duration: .6, delay: .4, ease: 'power3.out', stagger: { each: .014, amount: .5 }, clearProps: 'opacity,visibility,transform' });
+    const bk = $('#bk'), top = bk.getBoundingClientRect().top;
+    if (top < 60 || top > innerHeight * .5) scrollTo({ top: scrollY + top - 110, behavior: Site.reduce ? 'auto' : 'smooth' });
+  }
+  $$('[data-go]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
+  navBtns.forEach((b) => b.addEventListener('click', () => { if (+b.dataset.s < state.step) go(+b.dataset.s); }));
+
+  /* step 1 · length */
+  $$('input[name=dur]').forEach((r) => r.addEventListener('change', () => { state.dur = +r.value; if (state.slot !== null && state.slot + state.dur > SLOT_END) state.slot = null; renderSlots(); refreshSum(); }));
+
+  /* step 2 · calendar */
+  const cal = $('#cal');
+  function monthKey(y, m) { return y * 12 + m; }
+  function renderCal(animate) {
+    const y = state.year, m = state.month;
+    $('#moLabel').textContent = MONTHS[m] + ' ' + y;
+    cal.innerHTML = DOW.map((d) => `<span class="dow">${d}</span>`).join('');
+    const lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+    for (let i = 0; i < lead; i++) cal.insertAdjacentHTML('beforeend', '<span class="day blank" aria-hidden="true"></span>');
+    const n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    for (let d = 1; d <= n; d++) {
+      const t = Date.UTC(y, m, d), wd = new Date(t).getUTCDay();
+      const off = wd === 0 || wd === 6 || t < first || t > last;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'day' + (t === todayUTC ? ' today' : ''); b.textContent = d; b.disabled = off;
+      b.dataset.t = t; b.setAttribute('aria-pressed', String(state.day === t));
+      b.setAttribute('aria-label', dayLabel(t));
+      cal.appendChild(b);
+    }
+    $('#prev').disabled = monthKey(y, m) <= monthKey(new Date(first).getUTCFullYear(), new Date(first).getUTCMonth());
+    $('#next').disabled = monthKey(y, m) >= monthKey(new Date(last).getUTCFullYear(), new Date(last).getUTCMonth());
+    if (animate && motion()) gsap.from($$('.day:not(.blank)', cal), { autoAlpha: 0, y: 12, duration: .5, ease: 'power3.out', stagger: .012, clearProps: 'opacity,visibility,transform' });
+  }
+  function shiftMonth(d) {
+    state.month += d;
+    if (state.month > 11) { state.month = 0; state.year++; } else if (state.month < 0) { state.month = 11; state.year--; }
+    renderCal(true);
+  }
+  $('#prev').addEventListener('click', () => shiftMonth(-1));
+  $('#next').addEventListener('click', () => shiftMonth(1));
+  cal.addEventListener('click', (e) => {
+    const b = e.target.closest('.day:not(.blank)');
+    if (!b || b.disabled) return;
+    const t = +b.dataset.t;
+    if (state.day !== t) { state.day = t; state.slot = null; renderSlots(); }
+    $$('.day', cal).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('#toTime').disabled = false;
+    $('#toDetails').disabled = true;
+    refreshSum();
+  });
+
+  /* step 3 · slots */
+  function renderSlots() {
+    const box = $('#slots'); box.innerHTML = '';
+    for (let m = SLOT_START; m + state.dur <= SLOT_END; m += SLOT_STEP) {      // a call must finish by SLOT_END
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'slot'; b.dataset.m = m; b.setAttribute('aria-pressed', String(state.slot === m));
+      b.innerHTML = label12(m) + (tzSame || !state.day ? '' : `<small>${fmtLocalT.format(new Date(slotUTC(state.day, m)))} yours</small>`);
+      box.appendChild(b);
+    }
+  }
+  $('#slots').addEventListener('click', (e) => {
+    const b = e.target.closest('.slot'); if (!b) return;
+    state.slot = +b.dataset.m;
+    $$('.slot').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('#toDetails').disabled = false;
+    refreshSum();
+  });
+
+  /* step 4 · details → confirm */
+  const bf = $('#bf'), berr = $('#berr');
+  const isMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  $$('.fld input, .fld textarea', bf).forEach((el) => el.addEventListener('input', () => { el.closest('.fld').classList.remove('bad'); berr.textContent = ''; }));
+  const bad = (name, msg) => { const f = $(`[name=${name}]`, bf).closest('.fld'); f.classList.add('bad'); berr.textContent = msg; $('input,textarea', f).focus(); if (motion()) gsap.fromTo(f, { x: -8 }, { x: 0, duration: .6, ease: 'elastic.out(1,.25)' }); };
+
+  const icsStamp = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const icsText = (s) => String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
+  let icsUrl = null;
+
+  bf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(bf);
+    const name = (fd.get('name') || '').trim(), email = (fd.get('email') || '').trim(), note = (fd.get('note') || '').trim();
+    if (!name) return bad('name', 'Please tell me your name.');
+    if (!isMail(email)) return bad('email', 'That email doesn\'t look right.');
+    if (!state.day || state.slot === null) { go(state.day ? 2 : 1); return; }
+
+    const start = slotUTC(state.day, state.slot), end = start + state.dur * 60000;
+    const btn = $('#confirm'); btn.disabled = true;
+    const endpoint = bf.dataset.endpoint;
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'Call request: ' + name + ' — ' + dayLabel(state.day) + ', ' + label12(state.slot) + ' IST (' + state.dur + ' min)', name, email, note, when_ist: dayLabel(state.day) + ', ' + label12(state.slot) + ' IST', minutes: state.dur, startUTC: new Date(start).toISOString(), endUTC: new Date(end).toISOString(), timezone: tz }) });
+        if (!res.ok) throw new Error(res.status);
+      } catch (x) { btn.disabled = false; berr.textContent = 'Could not book just now. Please email me instead.'; return; }
+    }
+    btn.disabled = false;
+
+    /* calendar file */
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AARYA//Booking//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:' + start + '-' + Math.random().toString(36).slice(2) + '@aarya', 'DTSTAMP:' + icsStamp(Date.now()),
+      'DTSTART:' + icsStamp(start), 'DTEND:' + icsStamp(end), 'SUMMARY:' + icsText('Call with AARYA (' + state.dur + ' min)'),
+      'DESCRIPTION:' + icsText(note ? 'Topic: ' + note : 'Intro call'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    if (icsUrl) URL.revokeObjectURL(icsUrl);
+    icsUrl = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    $('#ics').href = icsUrl;
+
+    $('#h4').textContent = 'You\'re booked, ' + name.split(' ')[0] + '.';
+    $('#doneSum').innerHTML =
+      `<div><span>Length</span><b>${state.dur} min</b></div><div><span>Day</span><b>${dayLabel(state.day)}</b></div>` +
+      `<div><span>Time (IST)</span><b>${label12(state.slot)}</b></div><div><span>Your time</span><b>${fmtLocal.format(new Date(start))}</b></div>`;
+    $('#demoNote').hidden = !!endpoint;
+    go(4);
+    if (motion()) {
+      const circ = $('.tick circle'), tick = $('.tick path'), L1 = circ.getTotalLength(), L2 = tick.getTotalLength();
+      gsap.set(circ, { strokeDasharray: L1, strokeDashoffset: L1 }); gsap.set(tick, { strokeDasharray: L2, strokeDashoffset: L2 });
+      gsap.timeline({ delay: .55 }).to(circ, { strokeDashoffset: 0, duration: .9, ease: 'expo.inOut' }).to(tick, { strokeDashoffset: 0, duration: .5, ease: 'power2.out' }, '-=.25');
+    }
+  });
+
+  $('#again').addEventListener('click', () => {
+    state.day = null; state.slot = null; state.dur = 30;
+    $('input[name=dur][value="30"]').checked = true;
+    bf.reset(); renderCal(false); renderSlots();
+    $('#toTime').disabled = true; $('#toDetails').disabled = true;
+    refreshSum(); go(0);
+  });
+
+  /* ---------- boot ---------- */
+  renderCal(false); renderSlots(); paintNav(); refreshSum();
+  $('#s-local').firstElementChild.textContent = '—';
+
+  Site.ready(() => {
+    if (Site.reduce) return;
+    gsap.from('.bk-main, .sum', { autoAlpha: 0, y: 60, duration: 1.1, ease: 'power3.out', stagger: .15, scrollTrigger: { trigger: '.bk', start: 'top 85%', once: true } });
+    Site.$$('.btn').forEach((b) => Site.magnetic(b, .2));
+  });
+})();
+</script>
+</body>
+</html>

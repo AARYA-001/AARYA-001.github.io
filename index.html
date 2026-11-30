@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AARYA® — Independent Designer &amp; Developer</title>
+
+<script>
+  /* Hide the intro elements before first paint (skipped for reduced motion).
+     6s failsafe so nothing stays hidden if a script fails to load. */
+  (function () {
+    var d = document.documentElement;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d.classList.add('intro');
+      setTimeout(function () { d.classList.remove('intro'); }, 6000);
+    }
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #ff0808;
+    --fg: #f5f3ef;
+    /* 1 design px of the hero frame (1440 x 825). */
+    --u: min(calc(100vw / 1440), calc(100vh / 825));
+    --display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    --body: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --hair: rgba(245, 243, 239, .28);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+
+  /* ---------- intro: hidden until the GSAP timeline takes over ---------- */
+  .intro .word:not(.split),
+  .intro .nav, .intro .foot, .intro .chrome,
+  .intro .kicker, .intro .tag, .intro .counter,
+  .intro .portrait { opacity: 0; }
+
+  /* ---------- scroll track ---------- */
+  .helix { position: relative; height: 700vh; }
+  .stage { position: relative; height: var(--stage-h, 100vh); overflow: hidden; background: var(--bg); }
+  .view  { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; z-index: 2; pointer-events: none; }
+
+  canvas.gl {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 2; display: block; pointer-events: auto;
+  }
+
+  /* ---------- generic hero text ---------- */
+  .t {
+    position: absolute; white-space: nowrap; text-transform: uppercase;
+    line-height: 1; font-weight: 400;
+  }
+
+  /* ---------- nav (anchored to the viewport edges, sized in design units) ---------- */
+  .nav { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .nav a { pointer-events: auto; transition: opacity .25s; }
+  .nav a:hover { opacity: .55; }
+  .logo {
+    left: calc(62.5 * var(--u)); top: calc(45.8 * var(--u));
+    font-size: calc(18.5 * var(--u)); font-weight: 600; letter-spacing: .005em;
+  }
+  .links {
+    position: absolute; left: calc(50% - 9.6 * var(--u)); top: calc(47.7 * var(--u));
+    transform: translateX(-50%); display: flex; gap: calc(44.6 * var(--u));
+    font-size: calc(13.5 * var(--u)); font-weight: 500; line-height: 1;
+    text-transform: uppercase; white-space: nowrap; pointer-events: auto;
+  }
+  .links li { position: relative; }
+  .links li:nth-child(1), .links li:nth-child(3) { left: calc(2.4 * var(--u)); }
+  .links li:nth-child(4) { left: calc(-2.4 * var(--u)); }
+  .book {
+    right: calc(62.1 * var(--u)); top: calc(46.6 * var(--u));
+    font-size: calc(14.7 * var(--u)); display: flex; align-items: flex-start;
+    gap: calc(8 * var(--u)); padding: 0 calc(23.1 * var(--u)) calc(4.1 * var(--u)) 0;
+    border-bottom: max(1px, calc(1 * var(--u))) solid rgba(245, 243, 239, .6);
+  }
+  .book svg { width: calc(8.4 * var(--u)); height: calc(8.8 * var(--u)); margin-top: calc(1 * var(--u)); flex: none; }
+
+  /* ---------- hero frame ---------- */
+  .frame {
+    position: absolute; left: 50%; top: 50%;
+    width: calc(1440 * var(--u)); height: calc(825 * var(--u));
+    transform: translate(-50%, -50%); z-index: 1;
+  }
+  .chrome, .line-top, .line-bottom { position: absolute; inset: 0; }
+
+  .rail {
+    position: absolute; top: calc(119.8 * var(--u)); height: calc(544.9 * var(--u));
+    width: max(1px, calc(1 * var(--u))); background: var(--hair);
+  }
+  .rail.l { left: calc(279 * var(--u)); }
+  .rail.r { left: calc(1159 * var(--u)); }
+  .dot {
+    position: absolute; width: calc(5.6 * var(--u)); height: calc(5.6 * var(--u));
+    border-radius: 50%; background: var(--fg); transform: translate(-50%, -50%);
+  }
+  .eyebrow { left: calc(1079.8 * var(--u)); top: calc(89.1 * var(--u)); font-size: calc(12.9 * var(--u)); }
+
+  .kicker { left: calc(301.4 * var(--u)); top: calc(138.7 * var(--u)); font-size: calc(13.5 * var(--u)); letter-spacing: calc(.08 * var(--u)); }
+  .tag    { left: calc(296.7 * var(--u)); top: calc(488 * var(--u));   font-size: calc(10.5 * var(--u)); }
+
+  .word {
+    position: absolute; font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: calc(210 * var(--u)); line-height: 1; letter-spacing: calc(-4 * var(--u));
+    white-space: pre;
+  }
+  .line-top .word    { left: calc(297.4 * var(--u)); top: calc(177.3 * var(--u)); }
+  .line-bottom .word { left: calc(662.4 * var(--u)); top: calc(380.9 * var(--u)); }
+  .ch { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+
+  .portrait {
+    position: absolute; left: calc(943.7 * var(--u)); top: calc(226.9 * var(--u));
+    width: calc(111.4 * var(--u)); height: calc(107.4 * var(--u)); clip-path: inset(0);
+  }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .counter { position: absolute; left: calc(1181.8 * var(--u)); top: calc(557.3 * var(--u)); }
+  .counter .t { position: static; display: block; font-size: calc(12.6 * var(--u)); line-height: calc(16.9 * var(--u)); }
+  .counter .dot { left: calc(3.6 * var(--u)); top: calc(-17.1 * var(--u)); }
+
+  /* ---------- foot (anchored to the viewport edges) ---------- */
+  .foot { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .foot .rule {
+    position: absolute; left: calc(62.5 * var(--u)); right: calc(61.6 * var(--u));
+    bottom: calc(71.3 * var(--u)); height: max(1px, calc(1 * var(--u))); background: var(--hair);
+  }
+  .fb { bottom: calc(29.6 * var(--u)); font-size: calc(12.6 * var(--u)); }
+  .loc  { left: calc(63.1 * var(--u)); }
+  .copy { right: calc(68.8 * var(--u)); }
+  .scroll-cue {
+    left: calc(50% + 3.2 * var(--u)); transform: translateX(-50%);
+    display: flex; align-items: center; gap: calc(7.2 * var(--u));
+  }
+  .scroll-cue svg { width: calc(8.4 * var(--u)); height: calc(8.8 * var(--u)); margin-top: calc(-.8 * var(--u)); flex: none; }
+  .bio {
+    left: calc(50% + (62.5 - 720) * var(--u)); top: calc(50% + (652.6 - 412.5) * var(--u));
+    font-size: calc(13.5 * var(--u)); line-height: calc(19.2 * var(--u));
+  }
+  .bio span { display: block; }
+  .bio span:first-child { letter-spacing: calc(-.12 * var(--u)); }
+  .bio span:last-child  { letter-spacing: calc(.134 * var(--u)); }
+
+  /* ---------- the real DOM grid ---------- */
+  .work { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); --line: 0; --dom: 0; }
+  .cell {
+    position: relative; display: block; aspect-ratio: 480 / 400;
+    border: 0 solid rgb(0 0 0 / calc(0.11 * var(--line)));
+    border-width: 1px 0 0 1px;
+  }
+  .cell:nth-child(3n)         { border-right-width: 1px; }
+  .cell:nth-last-child(-n+3)  { border-bottom-width: 1px; }
+  .cell-in { position: absolute; left: 7.2917%; top: 9.5%; width: 85.4167%; }
+  .cell-img {
+    display: block; width: 100%; aspect-ratio: 410 / 287; object-fit: cover;
+    border-radius: max(4px, .4167vw); opacity: var(--dom);
+  }
+  .cap {
+    display: flex; justify-content: space-between; margin-top: .9em;
+    font-size: max(11px, .9722vw); font-weight: 500; line-height: 1.2;
+    text-transform: uppercase; opacity: var(--dom);
+  }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 767px) {
+    :root { --u: calc(100vw / 1000); }
+    .frame { top: 38%; }
+    .eyebrow, .kicker, .tag, .counter { display: none; }
+    /* phone: keep the nav links reachable, as a small centred row under the logo */
+    .links { left: 50%; top: 34px; gap: 4px; font-size: 11px; transform: translateX(-50%); }
+    .links li:nth-child(n) { left: 0; }
+    .links a { display: block; padding: 14px 8px; }
+    .logo::after, .book::after { content: ''; position: absolute; inset: -14px -10px -12px -10px; }
+    .logo { left: 20px; top: 15px; font-size: 16px; }
+    .book { right: 20px; top: 15px; font-size: 11px; gap: 6px; padding: 0 0 3px 0; }
+    .book svg { width: 8px; height: 8px; margin-top: 1px; }
+    .foot .rule { left: 20px; right: 20px; bottom: 50px; }
+    .fb { bottom: 21px; font-size: 10px; }
+    .loc { left: 20px; } .copy { right: 20px; }
+    .scroll-cue { left: 50%; gap: 5px; }
+    .scroll-cue svg { width: 7px; height: 8px; }
+    .foot .bio { left: 20px; top: auto; bottom: 66px; font-size: 11px; line-height: 15px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .cell:nth-child(3n) { border-right-width: 0; }
+    .cell:nth-child(2n) { border-right-width: 1px; }
+    .cell:nth-last-child(-n+3) { border-bottom-width: 0; }
+    .cell:nth-last-child(-n+2) { border-bottom-width: 1px; }
+  }
+
+  /* ---------- touch tablets and landscape phones: keep the small text readable ---------- */
+  @media (pointer: coarse) and (min-width: 768px) {
+    .logo { font-size: max(15px, calc(18.5 * var(--u))); }
+    .links { font-size: max(11.5px, calc(13.5 * var(--u))); }
+    .book { font-size: max(12.5px, calc(14.7 * var(--u))); }
+    .eyebrow { font-size: max(10.5px, calc(12.9 * var(--u))); }
+    .kicker { font-size: max(10.5px, calc(13.5 * var(--u))); }
+    .tag { font-size: max(10px, calc(10.5 * var(--u))); }
+    .counter .t { font-size: max(10.5px, calc(12.6 * var(--u))); line-height: max(14px, calc(16.9 * var(--u))); }
+    .fb { font-size: max(10.5px, calc(12.6 * var(--u))); }
+    .logo::after, .book::after, .links a::after { content: ''; position: absolute; inset: -14px -10px; }
+    .links a { position: relative; }
+  }
+  /* taller touch screens (tablets): bigger bio text that wraps before the left rail */
+  @media (pointer: coarse) and (min-width: 768px) and (min-height: 600px) {
+    .bio { font-size: max(10px, calc(13.5 * var(--u))); line-height: max(14px, calc(19.2 * var(--u))); }
+    .bio span { white-space: normal; width: calc(212 * var(--u)); }
+  }
+
+  /* ---------- reduced motion: static hero, grid follows underneath ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    canvas.gl { display: none; }
+    .nav a { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<section class="helix">
+  <div class="stage">
+
+    <div class="view">
+      <nav class="nav" aria-label="Main">
+        <a class="t logo" href="#">AARYA®</a>
+        <ul class="links">
+          <li><a href="work.html">WORK</a></li>
+          <li><a href="services.html">SERVICES</a></li>
+          <li><a href="about.html">ABOUT</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+        <a class="t book" href="book.html">BOOK A CALL
+          <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg>
+        </a>
+      </nav>
+
+      <div class="frame">
+        <div class="chrome">
+          <div class="rails">
+            <span class="rail l"></span><span class="rail r"></span>
+            <span class="dot" style="left:calc(279.5*var(--u));top:calc(119.8*var(--u))"></span>
+            <span class="dot" style="left:calc(279.5*var(--u));top:calc(664.6*var(--u))"></span>
+            <span class="dot" style="left:calc(1159.5*var(--u));top:calc(119.8*var(--u))"></span>
+            <span class="dot" style="left:calc(1159.5*var(--u));top:calc(664.6*var(--u))"></span>
+          </div>
+          <p class="t eyebrow">(01 — INTRO)</p>
+        </div>
+
+        <div class="line-top">
+          <p class="t kicker">INDEPENDENT DESIGNER &amp; DEVELOPER</p>
+          <h1 class="word" aria-label="HEY, I'M AARYA'">HEY, I'M</h1>
+          <div class="portrait"><img src="assets/photo.jpg" alt="" width="139" height="134"></div>
+        </div>
+
+        <div class="line-bottom">
+          <p class="word" aria-hidden="true">AARYA'</p>
+          <p class="t tag">DESIGNER. DEVELOPER. HUMAN.</p>
+          <div class="counter">
+            <span class="dot"></span>
+            <p class="t">AVAILABLE FOR</p>
+            <p class="t">SELECT PROJECTS</p>
+          </div>
+        </div>
+      </div>
+
+      <canvas class="gl" aria-hidden="true"></canvas>
+
+      <div class="foot">
+        <p class="t bio"><span>CRAFTING DIGITAL EXPERIENCES</span><span>WITH CHARACTER &amp; PURPOSE.</span></p>
+        <div class="rule"></div>
+        <p class="t fb loc">BASED IN INDIA</p>
+        <p class="t fb scroll-cue">SCROLL TO EXPLORE
+          <svg viewBox="0 0 8 9" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 .3v8.5M.4 5.2 4 8.8l3.6-3.6"/></svg>
+        </p>
+        <p class="t fb copy">© 2026 AARYA</p>
+      </div>
+    </div>
+
+    <div class="work"><div class="grid"></div></div>
+
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' }); // resize is handled below
+
+/* ============================================================
+   Content — edit here. Images live in assets/projects/1.jpg … n.jpg
+   The first 6 become the landed grid; every one rides the helix.
+   ============================================================ */
+const PROJECTS = [
+  { name: 'Project 01', src: 'assets/projects/1.jpg', href: '#' },
+  { name: 'Project 02', src: 'assets/projects/2.jpg', href: '#' },
+  { name: 'Project 03', src: 'assets/projects/3.jpg', href: '#' },
+  { name: 'Project 04', src: 'assets/projects/4.jpg', href: '#' },
+  { name: 'Project 05', src: 'assets/projects/5.jpg', href: '#' },
+  { name: 'Project 06', src: 'assets/projects/6.jpg', href: '#' },
+  { name: 'Project 07', src: 'assets/projects/7.jpg', href: '#' },
+  { name: 'Project 08', src: 'assets/projects/8.jpg', href: '#' },
+  { name: 'Project 09', src: 'assets/projects/9.jpg', href: '#' },
+];
+const GRID_N = Math.min(6, PROJECTS.length);
+
+/* ---------- helpers ---------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (a, b, x) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const snap = (x) => (x > 0.9999 ? 1 : x < 0.0001 ? 0 : x);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const section = $('.helix'), stage = $('.stage'), work = $('.work'), grid = $('.grid');
+const canvas = $('canvas.gl'), counter = $('.counter');
+const progress = { value: 0 };
+
+const PIN_VH  = (w) => (w < 768 ? 2.5 : 6);
+const pinLen  = () => innerHeight * PIN_VH(innerWidth);
+const partLen = () => pinLen() * 0.45 + innerHeight * 0.5;
+
+/* ---------- real DOM grid ---------- */
+PROJECTS.slice(0, GRID_N).forEach((p, i) => {
+  const a = document.createElement('a');
+  a.className = 'cell'; a.href = p.href || '#';
+  const inner = document.createElement('div'); inner.className = 'cell-in';
+  const img = document.createElement('img');
+  img.className = 'cell-img'; img.src = p.src; img.alt = p.name; img.decoding = 'async';
+  const cap = document.createElement('div'); cap.className = 'cap';
+  const n1 = document.createElement('span'); n1.textContent = p.name;
+  const n2 = document.createElement('span'); n2.textContent = (i + 1) + '/' + GRID_N;
+  cap.append(n1, n2); inner.append(img, cap); a.append(inner); grid.append(a);
+  if (!p.href || p.href === '#') a.addEventListener('click', (e) => e.preventDefault());
+});
+$$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+/* ---------- layout (section height is computed, never hard-coded) ---------- */
+function layout() {
+  const iw = innerWidth, ih = innerHeight;
+  if (reduce) {
+    work.style.top = ih + 'px';
+    const h = ih + work.offsetHeight + iw * 50 / 1440;
+    stage.style.setProperty('--stage-h', h + 'px');
+    section.style.height = h + 'px';
+    return;
+  }
+  const gridTop = iw < 768 ? ih * 0.3 : ih * 374 / 825;
+  work.style.top = gridTop + 'px';
+  const stageH = Math.max(ih, gridTop + work.offsetHeight + iw * 50 / 1440);
+  stage.style.setProperty('--stage-h', stageH + 'px');
+  section.style.height = (ih * PIN_VH(iw) + stageH) + 'px';
+}
+
+/* ---------- headline: split to characters, keeping the font's kerning ---------- */
+function splitWord(el) {
+  const text = el.textContent;
+  const fs = parseFloat(getComputedStyle(el).fontSize);
+  const node = el.firstChild, rg = document.createRange(), nat = [];
+  for (let i = 0; i < text.length; i++) {
+    rg.setStart(node, i); rg.setEnd(node, i + 1);
+    nat.push(rg.getBoundingClientRect().left);
+  }
+  el.textContent = '';
+  const spans = [...text].map((c) => {
+    const s = document.createElement('span');
+    s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c;
+    el.append(s); return s;
+  });
+  const base = spans[0].getBoundingClientRect().left;
+  spans.forEach((s, i) => {                       // inline-block loses kerning: put it back
+    if (!i) return;
+    const dx = (nat[i] - nat[0]) - (s.getBoundingClientRect().left - base);
+    if (Math.abs(dx) > 0.01) s.style.marginLeft = (dx / fs).toFixed(4) + 'em';
+  });
+  el.classList.add('split');
+}
+
+/* ============================================================
+   Three.js scene
+   ============================================================ */
+const camDist = (w) => (w < 768 ? 28 : w < 1200 ? 24 : 22);
+const camFov  = (w) => (w < 768 ? 58 : w < 1200 ? 54 : 52);
+
+const R = 12, TURNS = 2;
+const PITCH   = 28 / (2 * Math.PI * TURNS);
+const BUMP_AT = 2 * Math.PI;
+const SEG = Math.sqrt(R * R + PITCH * PITCH);
+const LEN = 2 * Math.PI * TURNS * SEG;
+const helixY = (a) => { const t = (a - BUMP_AT) / 2; return -16 + a * PITCH - 2.5 * Math.exp(-t * t); };
+const dY     = (a) => { const t = (a - BUMP_AT) / 2; return (-2 * t * 2.5 * Math.exp(-t * t)) / 2; };
+
+const ASPECT = 568 / 812, CARD_W = 5.8, CARD_H = ASPECT * CARD_W, SPACING = 6.2;
+const SEGS = 116, NCOL = SEGS + 1;
+const RIBBON_END = 400 / 600;
+const EXTRA = (PROJECTS.length - 9) * SPACING;
+const GRID_FROM = ((0.5 * LEN + 55.4 + 10) / (LEN + 55.4)) * RIBBON_END;
+
+let renderer, scene, camera, raycaster, ribbons = [], cards = [], textures = [];
+
+const RIB_VS = /* glsl */`
+  varying vec2 vUv; varying float vFacing;
+  void main() {
+    vUv = uv;
+    vFacing = dot(normalize(vec3(position.x, 0.0, position.z)), normalize(cameraPosition - position));
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }`;
+const RIB_FS = /* glsl */`
+  uniform sampler2D uMap; uniform float uOpacity;
+  varying vec2 vUv; varying float vFacing;
+  void main() {
+    if (uOpacity <= 0.001) discard;
+    vec2 uv = vFacing >= 0.0 ? vUv : vec2(1.0 - vUv.x, vUv.y);
+    vec4 tex = texture2D(uMap, uv);
+    gl_FragColor = vec4(tex.rgb, tex.a * uOpacity);
+    #include <colorspace_fragment>
+  }`;
+const CARD_VS = /* glsl */`
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const CARD_FS = /* glsl */`
+  uniform sampler2D uMap; uniform float uOpacity; uniform vec2 uSize; uniform float uRadius;
+  varying vec2 vUv;
+  void main() {
+    vec2 p = (vUv - 0.5) * uSize;
+    vec2 q = abs(p) - 0.5 * uSize + uRadius;
+    float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+    float aa = max(fwidth(d), 1e-5);
+    float edge = clamp(0.5 - d / aa, 0.0, 1.0);
+    if (edge <= 0.0) discard;
+    vec4 tex = texture2D(uMap, vUv);
+    gl_FragColor = vec4(tex.rgb, tex.a * uOpacity * edge);
+    #include <colorspace_fragment>
+  }`;
+
+/* textures: cover-crop onto 1024 x 716, filled with the page colour first */
+const TW = 1024, TH = Math.round(1024 * 568 / 812);
+function makeTexture(src) {
+  const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+  const ctx = cv.getContext('2d');
+  const paint = (img) => {
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ff0808';
+    ctx.fillRect(0, 0, TW, TH);
+    if (!img) return;
+    const s = Math.max(TW / img.naturalWidth, TH / img.naturalHeight);
+    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.drawImage(img, (TW - dw) / 2, (TH - dh) / 2, dw, dh);
+  };
+  paint(null);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.anisotropy = 4;
+  const img = new Image();
+  img.onload = () => { paint(img); tex.needsUpdate = true; };
+  img.src = src;
+  return tex;
+}
+
+function initScene() {
+  renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setClearAlpha(0);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(camFov(innerWidth), 1, 0.1, 200);
+  raycaster = new THREE.Raycaster();
+  resizeRenderer();
+
+  textures = PROJECTS.map((p) => makeTexture(p.src));
+
+  ribbons = PROJECTS.map((p, i) => {
+    const geo = new THREE.PlaneGeometry(1, 1, SEGS, 1);
+    const uv = geo.attributes.uv.array;
+    for (let k = 0; k < NCOL; k++) {                // written once: uv = (1 - t, row)
+      const t = k / SEGS;
+      uv[k * 2] = 1 - t;            uv[k * 2 + 1] = 1;
+      uv[(NCOL + k) * 2] = 1 - t;   uv[(NCOL + k) * 2 + 1] = 0;
+    }
+    geo.attributes.uv.needsUpdate = true;
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uMap: { value: textures[i] }, uOpacity: { value: 1 } },
+      vertexShader: RIB_VS, fragmentShader: RIB_FS, side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false; mesh.visible = false; mesh.userData.i = i;
+    scene.add(mesh);
+    return { mesh, i, scale: 1 };
+  });
+}
+
+function resizeRenderer() {
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.fov = camFov(innerWidth);
+  camera.aspect = w / h;
+  camera.position.set(0, 0, camDist(innerWidth));
+  camera.lookAt(0, 0, 0);
+  camera.updateProjectionMatrix();
+}
+
+/* ribbon: rebuilt every frame along the arc */
+function writeRibbon(rb, pos) {
+  const arr = rb.mesh.geometry.attributes.position.array;
+  const w = CARD_W * rb.scale, h = CARD_H * rb.scale;
+  const start = pos + CARD_W / 2 - w / 2;
+  for (let k = 0; k < NCOL; k++) {
+    const a = (start + (k / SEGS) * w) / SEG;
+    const s = Math.sin(a), c = Math.cos(a);
+    let tx = -R * s, ty = PITCH - dY(a), tz = R * c;
+    const tl = Math.hypot(tx, ty, tz); tx /= tl; ty /= tl; tz /= tl;
+    let nx = ty * s, ny = tz * c - tx * s, nz = -ty * c;
+    ny += 0.6;
+    const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+    const px = R * c, py = helixY(a), pz = R * s, hh = h / 2;
+    let o = k * 3;
+    arr[o] = px + nx * hh; arr[o + 1] = py + ny * hh; arr[o + 2] = pz + nz * hh;
+    o = (NCOL + k) * 3;
+    arr[o] = px - nx * hh; arr[o + 1] = py - ny * hh; arr[o + 2] = pz - nz * hh;
+  }
+  rb.mesh.geometry.attributes.position.needsUpdate = true;
+  rb.mesh.geometry.computeBoundingSphere();
+}
+
+/* flying cards: sized + placed by measuring the DOM cells */
+function buildCards() {
+  cards.forEach((c) => { scene.remove(c.mesh); c.mesh.geometry.dispose(); c.mesh.material.dispose(); });
+  cards = [];
+  const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight;
+  const fov = camFov(innerWidth), dist = camDist(innerWidth);
+  const halfH = Math.tan(fov * Math.PI / 360) * dist, halfW = (cw / ch) * halfH;
+  const ppu = ch / (2 * Math.tan(fov * Math.PI / 360) * dist);
+  const cols = innerWidth < 768 ? 2 : 3;
+  const cr = canvas.getBoundingClientRect();
+
+  $$('.cell-img', grid).slice(0, GRID_N).forEach((el, i) => {
+    const rc = el.getBoundingClientRect();
+    const CW = rc.width / ppu, CH = rc.height / ppu;
+    const slot = {
+      x: (rc.left - cr.left + rc.width / 2 - cw / 2) / ppu,
+      y: (ch / 2 - (rc.top - cr.top + rc.height / 2)) / ppu,
+    };
+    const col = i % cols, row = Math.floor(i / cols);
+    const start = { x: slot.x, y: slot.y };
+    if (col === 0) start.x = -halfW - 2 * CW;
+    else if (col === cols - 1) start.x = halfW + 2 * CW;
+    else start.y = row === 0 ? halfH + 2 * CH : slot.y - 2 * halfH;
+
+    const geo = new THREE.PlaneGeometry(CW, CH, 20, 12);
+    const radius = (parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0) / ppu;
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: textures[i] }, uOpacity: { value: 1 },
+        uSize: { value: new THREE.Vector2(CW, CH) }, uRadius: { value: radius },
+      },
+      vertexShader: CARD_VS, fragmentShader: CARD_FS, transparent: true,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false; mesh.visible = false;
+    scene.add(mesh);
+    cards.push({ mesh, geo, orig: geo.attributes.position.array.slice(), CW, CH, slot, start, col, cols, amt: 0, rippled: false });
+  });
+}
+
+function rippleCard(c, waveT) {
+  const pos = c.geo.attributes.position, arr = pos.array, o = c.orig;
+  const middle = c.cols === 3 && c.col === 1;
+  for (let k = 0; k < arr.length; k += 3) {
+    const u = o[k] / c.CW + 0.5, v = 0.5 - o[k + 1] / c.CH;       // v: 0 top → 1 bottom
+    const s = middle ? v : ((c.col === 0 ? u : 1 - u) + v) * 0.5;
+    arr[k + 2] = c.amt * s * Math.sin(s * Math.PI * 0.9 - 2 * waveT) * c.CW * 0.12;
+  }
+  pos.needsUpdate = true;
+}
+
+/* ---------- pointer / hover ---------- */
+const ndc = new THREE.Vector2(); let pointerIn = false, hovered = -1;
+canvas.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  pointerIn = true;
+});
+canvas.addEventListener('pointerleave', () => { pointerIn = false; });
+
+/* ============================================================
+   Single render loop: one normalised p drives everything
+   ============================================================ */
+let active = true, waveT = 0, wasVisible = false, lastLines = -1, lastDom = -1, lastG = 0;
+
+function frame(dt) {
+  const p = progress.value;
+
+  /* helix */
+  const r = Math.min(1, p / RIBBON_END);
+  const lead = r * (LEN + 55.4 + EXTRA) - 55.4 - EXTRA + 25;
+  const k = 1 - Math.pow(0.001, dt);
+  const live = [];
+  for (const rb of ribbons) {
+    const pos = lead + SPACING * rb.i;
+    const vis = r < 1 && pos > 0 && pos < LEN;
+    rb.mesh.visible = vis;
+    if (!vis) { rb.scale = 1; continue; }
+    rb.scale += ((rb.i === hovered ? 1.12 : 1) - rb.scale) * k;
+    writeRibbon(rb, pos);
+    live.push(rb.mesh);
+  }
+  hovered = -1;
+  if (pointerIn && live.length) {
+    raycaster.setFromCamera(ndc, camera);
+    const hit = raycaster.intersectObjects(live, false)[0];
+    if (hit) hovered = hit.object.userData.i;
+  }
+  canvas.style.cursor = hovered >= 0 ? 'pointer' : '';
+
+  /* grid */
+  const g     = snap(clamp(0, 1, (p - GRID_FROM) / (1 - GRID_FROM)));
+  const lines = snap(clamp(0, 1, (g - 0.5) / 0.35));
+  const dom   = snap(clamp(0, 1, (g - 0.9) / 0.1));       // float noise must not stop it reaching exactly 1
+  if (lines !== lastLines) { grid.style.setProperty('--line', lines); lastLines = lines; }
+  if (dom !== lastDom) {
+    grid.style.setProperty('--dom', dom);
+    canvas.style.pointerEvents = dom >= 1 ? 'none' : '';
+    lastDom = dom;
+  }
+  if (g > 0 || lastG > 0) gsap.set(counter, { opacity: clamp(0, 1, 1 - 4 * g) });
+  lastG = g;
+
+  waveT += 1.08 * dt;
+  let anyCard = false;
+  cards.forEach((c, i) => {
+    const n = clamp(0, 1, (g - 0.08 * i) / 0.4);
+    const e = 1 - Math.pow(1 - n, 3);
+    const show = g > 0 && dom < 1;
+    c.mesh.visible = show;
+    c.amt = clamp(0, 1, c.amt + ((n > 0 && n < 1) ? 1.8 : -0.72) * dt);
+    if (!show) return;
+    anyCard = true;
+    c.mesh.position.set(lerp(c.start.x, c.slot.x, e), lerp(c.start.y, c.slot.y, e), 0);
+    c.mesh.material.uniforms.uOpacity.value = 1 - dom;
+    if (c.amt > 0) { rippleCard(c, waveT); c.rippled = true; }
+    else if (c.rippled) { rippleCard(c, waveT); c.rippled = false; }
+  });
+
+  const visible = live.length > 0 || anyCard;
+  if (visible || wasVisible) renderer.render(scene, camera);
+  wasVisible = visible;
+}
+
+/* ============================================================
+   Scroll engine + intro
+   ============================================================ */
+let pin;
+function initScroll() {
+  pin = ScrollTrigger.create({
+    trigger: section, start: 'top top', end: () => '+=' + pinLen(),
+    pin: stage, pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
+    onUpdate: (st) => { progress.value = st.progress; },
+  });
+  progress.value = pin.progress;
+
+  /* line parting: separate scrubbed timeline (portrait rides .line-top, counter rides .line-bottom) */
+  gsap.timeline({
+    scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + partLen(), scrub: 0.6, invalidateOnRefresh: true },
+  })
+    .to('.line-top',    { x: () => innerWidth,  ease: 'none' }, 0)
+    .to('.line-bottom', { x: () => -innerWidth, ease: 'none' }, 0)
+    .to('.scroll-cue',  { opacity: 0, duration: 0.15 }, 0)
+    .to('.bio',         { opacity: 0, y: 24, duration: 0.3 }, 0)
+    .to('.rails, .eyebrow, .foot .rule, .loc, .copy', { opacity: 0, duration: 0.3 }, 0);
+
+  ScrollTrigger.addEventListener('refreshInit', layout);
+  ScrollTrigger.addEventListener('refresh', () => { progress.value = pin.progress; });
+}
+
+function intro() {
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
+    .fromTo('.ch', { yPercent: 40, opacity: 0, filter: 'blur(12px)' },
+                   { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.05 }, 0.10)
+    .fromTo('.portrait', { clipPath: 'inset(100% 0% 0% 0%)' },
+                         { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.out' }, 0.35)
+    .fromTo(['.nav', '.chrome', '.kicker', '.tag', '.counter', '.foot'], { opacity: 0, y: 8 },
+                         { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.50);
+  document.documentElement.classList.remove('intro');   // gsap now owns the hidden state
+}
+
+/* ---------- resize ---------- */
+let rw = innerWidth, rh = innerHeight, rt;
+function onResize() {
+  if (innerWidth < 768 && innerWidth === rw && Math.abs(innerHeight - rh) < 150) return; // mobile URL bar
+  rw = innerWidth; rh = innerHeight;
+  layout();
+  ScrollTrigger.refresh();   // un-pins and re-measures, so the stage has its new width...
+  resizeRenderer();          // ...before the canvas / camera are sized from it
+  buildCards();
+}
+
+/* ============================================================
+   Boot
+   ============================================================ */
+async function boot() {
+  await Promise.race([
+    document.fonts.load('210px Anton').then(() => document.fonts.load('500 14px Inter')),
+    new Promise((res) => setTimeout(res, 3000)),
+  ]).catch(() => {});
+
+  if (reduce) {                                    // static hero, grid follows below it
+    document.documentElement.classList.remove('intro');
+    grid.style.setProperty('--line', 1); grid.style.setProperty('--dom', 1);
+    layout();
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+    return;
+  }
+
+  $$('.word').forEach(splitWord);
+  layout();
+  initScene();
+  initScroll();
+  buildCards();
+
+  new IntersectionObserver(([e]) => { active = e.isIntersecting; }, { rootMargin: '100% 0px' }).observe(section);
+  gsap.ticker.add((time, deltaMs) => { if (active) frame(Math.min(deltaMs / 1000, 0.05)); });
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(onResize, 120); });
+  addEventListener('load', () => { layout(); ScrollTrigger.refresh(); resizeRenderer(); buildCards(); });
+
+  intro();
+}
+boot();
+</script>
+</body>
+</html>

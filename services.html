@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Services — AARYA®</title>
+<meta name="description" content="Design, development, branding and motion — services by AARYA.">
+<meta name="theme-color" content="#ff0808">
+<style>html,body{background:#ff0808}</style>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.curtain{display:none}</style></noscript>
+<style>
+  /* ---------- marquee band ---------- */
+  .band { padding: calc(40 * var(--u)) 0; border-block: 1px solid var(--hair); font-family: var(--display); font-size: clamp(44px, 7vw, 120px); line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+  .band .mq-set span { padding-right: .0em; }
+
+  /* ---------- stacked service cards ---------- */
+  .stack { position: relative; padding: calc(120 * var(--u)) var(--pad) calc(60 * var(--u)); }
+  .stack-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: calc(60 * var(--u)); }
+  .svc {
+    --dim: 0;
+    position: sticky; top: calc(22px + var(--i) * 26px);
+    margin-bottom: 9vh; border-radius: calc(22 * var(--u)); overflow: hidden;
+    min-height: min(660px, calc(100vh - 110px)); min-height: min(660px, calc(100svh - 110px));
+    isolation: isolate;
+  }
+  .svc:last-child { margin-bottom: 0; }
+  .svc.cream { background: var(--fg); color: var(--ink); --dimc: var(--ink); }
+  .svc.ink   { background: var(--ink); color: var(--fg); --dimc: var(--bg); }
+  .svc::after { content: ''; position: absolute; inset: 0; background: var(--dimc); opacity: var(--dim); pointer-events: none; z-index: 5; }
+  .svc-in { height: 100%; min-height: inherit; display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 72px); padding: clamp(24px, 3.2vw, 52px); transform-origin: 50% 0; }
+  .svc-l { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .svc-no { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--s); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .svc-no b { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.6vw, 40px); letter-spacing: 0; }
+  .svc.cream .svc-no b, .svc.cream .svc-t { color: var(--bg); }
+  .svc-t { font-size: clamp(40px, 6.2vw, 110px); margin-left: -.03em; }
+  .svc-p { max-width: 42ch; font-size: var(--m); line-height: 1.55; }
+  .svc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 8px; }
+  .svc-list li { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 28%, transparent); font-size: var(--s); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+  .svc-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--bg); flex: none; }
+  .svc.ink .svc-list li::before { background: var(--fg); }
+  .svc-r { display: grid; place-items: center; }
+  .viz { position: relative; width: 100%; max-width: 440px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, currentColor 26%, transparent); border-radius: 18px; overflow: hidden; display: grid; place-items: center; }
+
+  /* 01 · wireframe that keeps rearranging */
+  .v-wf { padding: 14%; align-content: center; gap: 10px; grid-template-rows: auto 1fr auto; place-items: stretch; }
+  .wf-bar { display: flex; gap: 6px; } .wf-bar i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .wf-hero { border-radius: 8px; background: var(--bg); animation: wfHero 5s var(--ease) infinite; transform-origin: left; }
+  .svc.ink .wf-hero { background: var(--fg); }
+  .wf-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 26%; }
+  .wf-row b { border-radius: 6px; background: currentColor; opacity: .22; animation: wfBlk 3.6s var(--ease) infinite; transform-origin: 50% 100%; }
+  .wf-row b:nth-child(2) { animation-delay: .35s; } .wf-row b:nth-child(3) { animation-delay: .7s; }
+  @keyframes wfHero { 0%, 100% { transform: scaleX(1); } 45%, 60% { transform: scaleX(.62); } }
+  @keyframes wfBlk { 0%, 100% { transform: scaleY(1); opacity: .22; } 40%, 60% { transform: scaleY(.45); opacity: .6; } }
+
+  /* 02 · code lines being typed */
+  .v-code { place-items: center start; padding: 13%; align-content: center; gap: 13px; }
+  .v-code i { display: block; height: 11px; border-radius: 4px; background: currentColor; margin-left: var(--x, 0); width: var(--w); transform-origin: left; animation: type 4.2s var(--ease) var(--d) infinite; opacity: .88; }
+  .v-code i:nth-child(3n) { background: var(--bg); opacity: 1; }
+  .v-code em { width: 11px; height: 18px; background: var(--bg); animation: blink 1s steps(1) infinite; margin-left: var(--x, 0); }
+  .svc.ink .v-code i:nth-child(3n), .svc.ink .v-code em { background: var(--fg); }
+  @keyframes type { 0% { transform: scaleX(0); } 28%, 82% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* 03 · overlapping circles */
+  .v-brand i { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
+  .v-brand i:nth-child(1) { background: var(--bg); left: 18%; top: 22%; animation: orb1 9s ease-in-out infinite; }
+  .v-brand i:nth-child(2) { background: var(--ink); left: 36%; top: 30%; opacity: .9; animation: orb2 9s ease-in-out infinite; }
+  .v-brand i:nth-child(3) { border: 2px solid currentColor; left: 27%; top: 38%; animation: orb3 9s ease-in-out infinite; }
+  .svc.ink .v-brand i { mix-blend-mode: screen; }
+  .svc.ink .v-brand i:nth-child(1) { background: var(--bg); } .svc.ink .v-brand i:nth-child(2) { background: var(--fg); opacity: .85; }
+  @keyframes orb1 { 50% { transform: translate(-14%, 12%) scale(1.1); } }
+  @keyframes orb2 { 50% { transform: translate(16%, -10%) scale(.9); } }
+  @keyframes orb3 { 50% { transform: translate(-6%, 18%) scale(1.15); } }
+
+  /* 04 · bouncing ball with squash and stretch */
+  .v-motion i { position: absolute; left: 50%; bottom: 22%; width: 22%; aspect-ratio: 1; margin-left: -11%; border-radius: 50%; background: var(--bg); animation: bounce 1.6s infinite; transform-origin: 50% 100%; }
+  .svc.ink .v-motion i { background: var(--fg); }
+  .v-motion b { position: absolute; left: 12%; right: 12%; bottom: 22%; height: 1px; background: currentColor; opacity: .5; }
+  .v-motion em { position: absolute; left: 50%; bottom: calc(22% - 6px); width: 18%; height: 10px; margin-left: -9%; border-radius: 50%; background: currentColor; opacity: .25; animation: shadow 1.6s infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) scale(1.18, .82); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+    12% { transform: translateY(-40%) scale(.92, 1.1); }
+    50% { transform: translateY(-190%) scale(.9, 1.12); animation-timing-function: cubic-bezier(.7, 0, .8, .3); }
+    88% { transform: translateY(-40%) scale(.92, 1.1); }
+  }
+  @keyframes shadow { 0%, 100% { transform: scale(1.1); opacity: .3; } 50% { transform: scale(.4); opacity: .1; } }
+
+  /* ---------- process ---------- */
+  .proc { padding: calc(150 * var(--u)) var(--pad) calc(130 * var(--u)); }
+  .steps { position: relative; padding-left: clamp(36px, 7vw, 110px); }
+  .steps .line { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--hair); }
+  .steps .line i { position: absolute; inset: 0; background: var(--fg); transform: scaleY(0); transform-origin: 50% 0; }
+  .step { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; padding: calc(44 * var(--u)) 0 calc(54 * var(--u)); }
+  .step::before { content: ''; position: absolute; left: calc(-1 * clamp(36px, 7vw, 110px) + 1px); top: calc(58 * var(--u)); width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1px solid var(--hair); transition: background .4s, border-color .4s, transform .5s var(--ease); }
+  .step.on::before { background: var(--fg); border-color: var(--fg); transform: scale(1.25); }
+  .step h3 { font-size: clamp(40px, 5.6vw, 100px); margin-left: -.03em; opacity: .35; transition: opacity .6s; }
+  .step.on h3 { opacity: 1; }
+  .step p { max-width: 40ch; font-size: var(--m); line-height: 1.55; padding-bottom: .5em; opacity: .85; }
+  .step .n { display: block; font-size: var(--s); font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; opacity: .8; }
+
+  @media (max-width: 899px) {
+    .svc-in { grid-template-columns: 1fr; }
+    .svc-r { order: -1; }
+    .viz { max-width: 220px; }
+    .svc { position: relative; top: 0; min-height: 0; margin-bottom: 20px; }
+    .step { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (max-width: 767px) { .svc-list { grid-template-columns: 1fr; } .stack-head { flex-direction: column; align-items: flex-start; } }
+  /* phone-fixes */
+  @media (max-width: 767px) { .ph-title { --tsz: 22.5vw !important; } .svc-t { font-size: clamp(40px, 13vw, 70px); } .step h3 { font-size: clamp(40px, 13vw, 64px); } }
+</style>
+</head>
+<body data-page="services">
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="ct">Services</b></div>
+
+<main id="top">
+  <section class="ph">
+    <div class="ph-top">
+      <p class="eyebrow hide-s" data-in>Design · Development · Branding · Motion</p>
+      <p class="eyebrow" data-in>(03 — Services)</p>
+    </div>
+    <h1 class="disp ph-title" style="--tsz: clamp(60px, min(14vw, 30vh), 260px)" data-split data-load>SERVICES</h1>
+    <div class="ph-bot">
+      <span class="hl"></span>
+      <p data-in>From the first sketch to launch day — design and development under one roof.</p>
+      <span class="cue" data-in>Scroll <svg viewBox="0 0 8 9" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 .3v8.5M.4 5.2 4 8.8l3.6-3.6"/></svg></span>
+    </div>
+  </section>
+
+  <div class="band mq" aria-hidden="true">
+    <div class="mq-track">
+      <div class="mq-set"><span>Design</span><i class="dotm"></i><span class="out">Development</span><i class="dotm"></i><span>Branding</span><i class="dotm"></i><span class="out">Motion</span><i class="dotm"></i></div>
+      <div class="mq-set"><span>Design</span><i class="dotm"></i><span class="out">Development</span><i class="dotm"></i><span>Branding</span><i class="dotm"></i><span class="out">Motion</span><i class="dotm"></i></div>
+    </div>
+  </div>
+
+  <section class="stack" aria-label="What I do">
+    <div class="stack-head">
+      <h2 class="disp h2" data-split>WHAT I DO</h2>
+      <p class="eyebrow dim" style="max-width:28ch">Four disciplines. One person. No hand-offs between them.</p>
+    </div>
+
+    <article class="svc cream" style="--i:0">
+      <div class="svc-in">
+        <div class="svc-l">
+          <div class="svc-no"><b>01</b><span>Design</span></div>
+          <h3 class="disp svc-t">Web design</h3>
+          <p class="svc-p">Interfaces with a point of view. I start from your story and your users, then shape layouts, type and motion that feel specific to you.</p>
+          <ul class="svc-list"><li>UI / UX design</li><li>Design systems</li><li>Prototypes</li><li>Art direction</li></ul>
+        </div>
+        <div class="svc-r"><div class="viz v-wf" aria-hidden="true"><div class="wf-bar"><i></i><i></i><i></i></div><div class="wf-hero"></div><div class="wf-row"><b></b><b></b><b></b></div></div></div>
+      </div>
+    </article>
+
+    <article class="svc ink" style="--i:1">
+      <div class="svc-in">
+        <div class="svc-l">
+          <div class="svc-no"><b>02</b><span>Build</span></div>
+          <h3 class="disp svc-t">Development</h3>
+          <p class="svc-p">Clean, fast, accessible front-ends. What gets designed is what ships — down to the last easing curve.</p>
+          <ul class="svc-list"><li>Front-end builds</li><li>Animation &amp; WebGL</li><li>CMS integration</li><li>Performance &amp; SEO</li></ul>
+        </div>
+        <div class="svc-r"><div class="viz v-code" aria-hidden="true">
+          <i style="--w:62%;--d:0s"></i><i style="--w:44%;--x:8%;--d:.25s"></i><i style="--w:70%;--x:8%;--d:.5s"></i><i style="--w:36%;--x:16%;--d:.75s"></i><i style="--w:54%;--x:8%;--d:1s"></i><i style="--w:28%;--d:1.25s"></i><em style="--x:0"></em>
+        </div></div>
+      </div>
+    </article>
+
+    <article class="svc cream" style="--i:2">
+      <div class="svc-in">
+        <div class="svc-l">
+          <div class="svc-no"><b>03</b><span>Identity</span></div>
+          <h3 class="disp svc-t">Branding</h3>
+          <p class="svc-p">A name, a mark, a voice and the rules that hold them together — made to be recognised in one glance and used for years.</p>
+          <ul class="svc-list"><li>Logo &amp; identity</li><li>Type &amp; colour</li><li>Brand guidelines</li><li>Launch assets</li></ul>
+        </div>
+        <div class="svc-r"><div class="viz v-brand" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      </div>
+    </article>
+
+    <article class="svc ink" style="--i:3">
+      <div class="svc-in">
+        <div class="svc-l">
+          <div class="svc-no"><b>04</b><span>Motion</span></div>
+          <h3 class="disp svc-t">Motion &amp; 3D</h3>
+          <p class="svc-p">Scroll stories, page transitions and WebGL scenes that give a site character — without slowing it down.</p>
+          <ul class="svc-list"><li>Scroll animation</li><li>Micro-interactions</li><li>3D / WebGL scenes</li><li>Page transitions</li></ul>
+        </div>
+        <div class="svc-r"><div class="viz v-motion" aria-hidden="true"><b></b><em></em><i></i></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="proc" aria-label="Process">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>HOW I WORK</h2>
+      <p class="eyebrow dim" style="max-width:28ch">Four steps. You see progress at every one of them.</p>
+    </div>
+    <ol class="steps">
+      <span class="line" aria-hidden="true"><i></i></span>
+      <li class="step"><div><span class="n">(01)</span><h3 class="disp">Discover</h3></div><p>We talk about goals, audience and constraints. I leave with a clear brief and you leave with a clear plan.</p></li>
+      <li class="step"><div><span class="n">(02)</span><h3 class="disp">Design</h3></div><p>Concepts first, then the details. You review real screens and prototypes, not descriptions of them.</p></li>
+      <li class="step"><div><span class="n">(03)</span><h3 class="disp">Build</h3></div><p>I code it by hand, test it on real devices, and keep you in the loop with working previews.</p></li>
+      <li class="step"><div><span class="n">(04)</span><h3 class="disp">Launch</h3></div><p>Go-live, handover and support. You get the files, the docs and a person to call if something breaks.</p></li>
+    </ol>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+Site.ready(() => {
+  const { $, $$ } = Site;
+  if (Site.reduce) { $$('.step').forEach((s) => s.classList.add('on')); return; }
+
+  Site.marquee($('.band'), { speed: 90, dir: 1 });
+
+  /* cards: each one shrinks and darkens as the next slides over it (desktop) */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    const cards = $$('.svc');
+    cards.forEach((c, i) => {
+      if (i === cards.length - 1) return;
+      const nxt = cards[i + 1];
+      const st = { trigger: nxt, start: 'top 92%', end: () => 'top ' + (22 + (i + 1) * 26) + 'px', scrub: true };
+      gsap.to($('.svc-in', c), { scale: .93, ease: 'none', scrollTrigger: st });
+      gsap.to(c, { '--dim': .55, ease: 'none', scrollTrigger: st });
+    });
+  });
+
+  /* each card's text arrives as it is reached */
+  $$('.svc').forEach((c) => {
+    gsap.from($$('.svc-no, .svc-p, .svc-list li', c), { autoAlpha: 0, y: 28, duration: .9, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: c, start: 'top 80%', once: true } });
+    gsap.from($('.viz', c), { scale: .85, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 80%', once: true } });
+  });
+
+  /* process: the line fills as you scroll and each step switches on */
+  const steps = $('.steps');
+  gsap.to($('.line i', steps), { scaleY: 1, ease: 'none', scrollTrigger: { trigger: steps, start: 'top 60%', end: 'bottom 70%', scrub: true } });
+  $$('.step').forEach((s) => ScrollTrigger.create({ trigger: s, start: 'top 62%', onEnter: () => s.classList.add('on'), onLeaveBack: () => s.classList.remove('on') }));
+  gsap.from($$('.step p'), { autoAlpha: 0, y: 24, duration: .9, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: steps, start: 'top 75%', once: true } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Work — AARYA®</title>
+<meta name="description" content="Selected work by AARYA — independent designer and developer.">
+<meta name="theme-color" content="#ff0808">
+<style>html,body{background:#ff0808}</style>
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<noscript><style>.curtain{display:none}</style></noscript>
+<style>
+  /* ---------- horizontal gallery ---------- */
+  .hs { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+  .hs-head {
+    position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: calc(var(--head) + 14 * var(--u));
+    display: flex; justify-content: space-between; align-items: baseline; pointer-events: none;
+  }
+  .hs-count { font-family: var(--display); font-size: clamp(22px, 2.6vw, 42px); line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .hs-count span { opacity: .5; }
+  .hs-track { display: flex; flex: none; width: max-content; gap: clamp(24px, 3.2vw, 56px); padding: 0 var(--pad); will-change: transform; }
+  .card { flex: none; width: min(46vw, calc((100vh - 300px) * 1.4), 780px); display: block; }
+  .media { position: relative; aspect-ratio: 7 / 5; overflow: hidden; background: #c40000; border-radius: calc(6 * var(--u)); }
+  .media img { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 1s var(--ease); user-select: none; -webkit-user-drag: none; }
+  html.hov .card:hover .media img { transform: scale(1.06); }
+  .view {
+    position: absolute; left: 50%; top: 50%; width: clamp(74px, 7.4vw, 112px); aspect-ratio: 1; border-radius: 50%;
+    background: var(--fg); color: var(--bg); display: grid; place-items: center;
+    font-size: var(--xs); font-weight: 600; letter-spacing: .08em;
+    transform: translate(-50%, -50%) scale(0); transition: transform .55s var(--ease);
+  }
+  html.hov .card:hover .view,
+  .card:focus-visible .view { transform: translate(-50%, -50%) scale(1); }
+  .meta { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 16px; padding-top: calc(18 * var(--u)); }
+  .meta .n { font-size: var(--s); font-weight: 600; opacity: .7; font-variant-numeric: tabular-nums; }
+  .meta h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.2vw, 34px); line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+  .meta .cat { font-size: var(--s); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; opacity: .8; white-space: nowrap; }
+
+  /* ---------- index list ---------- */
+  .idx { padding: calc(150 * var(--u)) 0 calc(110 * var(--u)); }
+  .idx .sec-head { padding: 0 var(--pad); }
+  .idx-list { border-bottom: 1px solid var(--hair); }
+  .row {
+    position: relative; display: grid; grid-template-columns: 7ch 1.6fr 1fr 6ch 3ch; align-items: center; gap: 20px;
+    padding: calc(24 * var(--u)) var(--pad); min-height: 64px; border-top: 1px solid var(--hair); overflow: hidden; isolation: isolate;
+  }
+  .row::before { content: ''; position: absolute; inset: 0; background: var(--fg); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .55s var(--ease); z-index: -1; }
+  .row > * { transition: color .35s, transform .6s var(--ease); }
+  html.hov .row:hover::before,
+  .row:focus-visible::before { transform: scaleY(1); }
+  html.hov .row:hover > *,
+  .row:focus-visible > * { color: var(--bg); }
+  .r-n { font-size: var(--s); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .r-name { font-family: var(--display); font-size: clamp(26px, 3.4vw, 56px); line-height: 1; text-transform: uppercase; letter-spacing: -.012em; }
+  html.hov .row:hover .r-name { transform: translateX(calc(18 * var(--u))); }
+  .r-cat, .r-yr { font-size: var(--s); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+  .r-arr svg { width: 14px; height: 14px; transition: transform .5s var(--ease); }
+  html.hov .row:hover .r-arr svg { transform: translate(3px, -3px) rotate(0); }
+  .r-thumb {
+    position: absolute; z-index: 0; right: 24%; top: 50%; height: 78%; aspect-ratio: 1.7; transform: translateY(-50%);
+    clip-path: inset(0 0 0 100%); transition: clip-path .65s var(--ease); overflow: hidden; border-radius: 4px; pointer-events: none;
+  }
+  .r-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  html.hov .row:hover .r-thumb { clip-path: inset(0 0 0 0); }
+
+  @media (max-width: 899px) {
+    .hs { height: auto; display: block; overflow: visible; padding: calc(70 * var(--u)) 0 40px; }
+    .hs-head { position: static; padding: 0 var(--pad); margin-bottom: 28px; }
+    .hs-track { flex-direction: column; width: auto; gap: 44px; }
+    .card { width: 100%; }
+  }
+  @media (max-width: 767px) {
+    .row { grid-template-columns: 3ch 1fr auto; gap: 12px; }
+    .r-cat { display: none; }
+    .r-thumb { display: none; }
+    .meta { grid-template-columns: auto 1fr; }
+    .meta .cat { grid-column: 2; }
+  }
+  @media (hover: none) { .view { display: none; } }
+  /* reduced motion: no pinned sideways gallery, just a vertical list */
+  @media (prefers-reduced-motion: reduce) {
+    .hs { height: auto; display: block; overflow: visible; padding: calc(70 * var(--u)) 0 40px; }
+    .hs-head { position: static; padding: 0 var(--pad); margin-bottom: 28px; }
+    .hs-track { flex-direction: column; width: auto; gap: 44px; }
+    .card { width: 100%; max-width: 780px; }
+  }
+  /* phone-fixes */
+  @media (max-width: 767px) { .ph-title { --tsz: 36vw !important; } .row { grid-template-columns: 3ch 1fr auto auto; } .idx { padding-top: 90px; } }
+</style>
+</head>
+<body data-page="work">
+<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b class="ct">Work</b></div>
+
+<main id="top">
+  <section class="ph">
+    <div class="ph-top">
+      <p class="eyebrow hide-s" data-in>Independent designer &amp; developer</p>
+      <p class="eyebrow" data-in>(02 — Work)</p>
+    </div>
+    <h1 class="disp ph-title" style="--tsz: clamp(72px, min(18vw, 36vh), 320px)" data-split data-load>WORK</h1>
+    <div class="ph-bot">
+      <span class="hl"></span>
+      <p data-in>A selection of recent projects — websites, brands and interactive experiences.</p>
+      <span class="cue" data-in>09 projects · Scroll <svg viewBox="0 0 8 9" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M4 .3v8.5M.4 5.2 4 8.8l3.6-3.6"/></svg></span>
+    </div>
+  </section>
+
+  <section class="hs" aria-label="Selected projects">
+    <div class="hs-head">
+      <span class="eyebrow">(Selected work)</span>
+      <span class="hs-count" aria-hidden="true"><b>01</b> <span>/ 09</span></span>
+    </div>
+    <div class="hs-track"></div>
+  </section>
+
+  <section class="idx" aria-label="All projects">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>ALL PROJECTS</h2>
+      <p class="eyebrow dim" style="max-width:28ch">Hover a row to preview. Every title is a link.</p>
+    </div>
+    <div class="idx-list"></div>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  const { $, $$, pad2, ARROW } = Site;
+
+  /* ------------------------------------------------------------------
+     Content — edit here. Placeholder names, categories and links.
+     ------------------------------------------------------------------ */
+  const PROJECTS = [
+    { name: 'Project 01', cat: 'Web design',  year: '2026', img: 'assets/projects/1.jpg', href: '#' },
+    { name: 'Project 02', cat: 'Development', year: '2026', img: 'assets/projects/2.jpg', href: '#' },
+    { name: 'Project 03', cat: 'Branding',    year: '2026', img: 'assets/projects/3.jpg', href: '#' },
+    { name: 'Project 04', cat: 'Web design',  year: '2025', img: 'assets/projects/4.jpg', href: '#' },
+    { name: 'Project 05', cat: 'Development', year: '2025', img: 'assets/projects/5.jpg', href: '#' },
+    { name: 'Project 06', cat: 'Motion',      year: '2025', img: 'assets/projects/6.jpg', href: '#' },
+    { name: 'Project 07', cat: 'Web design',  year: '2025', img: 'assets/projects/7.jpg', href: '#' },
+    { name: 'Project 08', cat: 'Branding',    year: '2024', img: 'assets/projects/8.jpg', href: '#' },
+    { name: 'Project 09', cat: 'Development', year: '2024', img: 'assets/projects/9.jpg', href: '#' },
+  ];
+
+  const track = $('.hs-track'), list = $('.idx-list');
+  PROJECTS.forEach((p, i) => {
+    const n = pad2(i + 1);
+    track.insertAdjacentHTML('beforeend',
+      `<a class="card" href="${p.href}"><div class="media"><img src="${p.img}" alt="${p.name}" decoding="async" draggable="false"><span class="view">VIEW</span></div>` +
+      `<div class="meta"><span class="n">${n}</span><h3>${p.name}</h3><span class="cat">${p.cat} · ${p.year}</span></div></a>`);
+    list.insertAdjacentHTML('beforeend',
+      `<a class="row" href="${p.href}"><span class="r-n">${n}</span><span class="r-name">${p.name}</span><span class="r-cat">${p.cat}</span><span class="r-yr">${p.year}</span>` +
+      `<span class="r-arr">${ARROW}</span><span class="r-thumb"><img src="${p.img}" alt="" loading="lazy" decoding="async"></span></a>`);
+  });
+  $('.hs-count span').textContent = '/ ' + pad2(PROJECTS.length);
+  $('.cue').firstChild.textContent = pad2(PROJECTS.length) + ' projects · Scroll ';
+
+  Site.ready(() => {
+    if (Site.reduce) return;
+    const mm = gsap.matchMedia();
+    const cards = $$('.card');
+
+    /* desktop: the gallery pins and slides sideways while you scroll down */
+    mm.add('(min-width: 900px)', () => {
+      const hs = $('.hs'), cnt = $('.hs-count b');
+      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+      const tween = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .7, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate(self) {
+            const n = pad2(Math.min(cards.length, Math.round(self.progress * (cards.length - 1)) + 1));
+            if (cnt.textContent !== n) cnt.textContent = n;
+          },
+        },
+      });
+      cards.forEach((c) => {
+        gsap.fromTo($('img', c), { xPercent: -6.5 }, { xPercent: 6.5, ease: 'none',
+          scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
+      });
+      /* the cards lean with the scroll speed */
+      const lean = gsap.quickTo(cards.map((c) => $('.media', c)), 'skewX', { duration: .45, ease: 'power3' });
+      const st = ScrollTrigger.create({ trigger: hs, start: 'top top', end: () => '+=' + dist(), onUpdate: (s) => lean(gsap.utils.clamp(-7, 7, s.getVelocity() / -420)) });
+      const rest = () => lean(0);
+      ScrollTrigger.addEventListener('scrollEnd', rest);
+      return () => { ScrollTrigger.removeEventListener('scrollEnd', rest); st.kill(); };
+    });
+
+    /* tablet / phone: plain vertical list, each card unmasks as it arrives */
+    mm.add('(max-width: 899px)', () => {
+      cards.forEach((c) => {
+        const m = $('.media', c);
+        gsap.from(m, { clipPath: 'inset(100% 0 0 0)', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
+        gsap.from($('img', c), { scale: 1.25, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 88%', once: true } });
+      });
+    });
+
+    /* index rows slide in */
+    const rows = $$('.row');
+    gsap.set(rows, { autoAlpha: 0, y: 40 });
+    ScrollTrigger.batch(rows, { start: 'top 94%', once: true, onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .07, overwrite: true }) });
+  });
+})();
+</script>
+</body>
+</html>
