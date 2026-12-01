@@ -16,13 +16,13 @@
 
   /* ---------- edit the site map here ---------- */
   const PAGES = [
-    { key: 'work',     href: 'work.html',     label: 'Work',        num: '02' },
-    { key: 'services', href: 'services.html', label: 'Services',    num: '03' },
-    { key: 'about',    href: 'about.html',    label: 'About',       num: '04' },
-    { key: 'contact',  href: 'contact.html',  label: 'Contact',     num: '05' },
-    { key: 'book',     href: 'book.html',     label: 'Book a call', num: '06' },
+    { key: 'work',     href: 'work',          label: 'Work',        num: '02' },
+    { key: 'services', href: 'services',      label: 'Services',    num: '03' },
+    { key: 'about',    href: 'about',         label: 'About',       num: '04' },
+    { key: 'contact',  href: 'contact',       label: 'Contact',     num: '05' },
+    { key: 'book',     href: 'book',          label: 'Book a call', num: '06' },
   ];
-  const HOME = { key: 'home', href: 'index.html', label: 'Home', num: '01' };
+  const HOME = { key: 'home', href: './', label: 'Home', num: '01' };
   const ARROW = '<svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M.8 7.2 7.2.8M1.6.8h5.6v5.6"/></svg>';
   const ARROW_BIG = '<svg class="ft-arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35 35 5M12 5h23v23"/></svg>';
 
@@ -149,7 +149,7 @@
     hd.innerHTML =
       `<a class="logo" href="${HOME.href}" aria-label="AARYA home">AARYA®</a>` +
       `<nav class="links" aria-label="Main"><ul>${links}</ul></nav>` +
-      `<a class="book" href="book.html"${key === 'book' ? ' aria-current="page"' : ''}>BOOK A CALL${ARROW}</a>` +
+      `<a class="book" href="book"${key === 'book' ? ' aria-current="page"' : ''}>BOOK A CALL${ARROW}</a>` +
       `<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm">MENU</button>`;
 
     const mm = document.createElement('div');
