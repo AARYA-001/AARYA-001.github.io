@@ -105,12 +105,15 @@ html.hov .book:hover svg { transform: translate(2px, -2px); }
 .menu-btn { display: none; font-size: var(--s); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 12px 0 12px 12px; position: relative; z-index: 2; }
 
 /* ---------- mobile menu ---------- */
-.mm { overscroll-behavior: contain; position: fixed; inset: 0; z-index: 55; background: var(--bg); visibility: hidden; clip-path: inset(0 0 100% 0); display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--head) + 20px) var(--pad) 28px; }
+.mm { overscroll-behavior: contain; position: fixed; inset: 0; z-index: 55; background: var(--bg); visibility: hidden; clip-path: inset(0 0 100% 0); display: flex; flex-direction: column; overflow-y: auto; padding: calc(var(--head) + 20px) var(--pad) max(28px, calc(env(safe-area-inset-bottom) + 16px)); }
+.mm nav { margin-block: auto; }   /* list sits in the middle of the free space, footer stays at the bottom */
 .mm ul { border-top: 1px solid var(--hair); }
 .mm li { overflow: hidden; border-bottom: 1px solid var(--hair); }
 .mm a { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; font-family: var(--display); font-size: clamp(36px, 11vw, 64px); line-height: 1; text-transform: uppercase; }
 .mm a small { font-family: var(--body); font-size: 12px; font-weight: 500; letter-spacing: .04em; opacity: .7; }
-.mm a[aria-current] { opacity: .5; }
+.mm a[aria-current]::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; align-self: center; margin-left: auto; }   /* dot marks the page you are on, like the desktop menu */
+@media (max-height: 640px) { .mm a { padding: 8px 0; font-size: clamp(30px, 9.5vw, 52px); } .mm .mm-foot { margin-top: 14px; } }
+@media (max-height: 480px) { .mm { padding-top: calc(var(--head) + 4px); } .mm a { padding: 5px 0; font-size: 28px; } .mm .mm-foot { margin-top: 8px; } }   /* landscape phones */
 .mm .mm-foot { margin-top: 22px; display: flex; justify-content: space-between; font-size: var(--s); text-transform: uppercase; font-weight: 500; }
 
 /* ---------- side rails (echo of the hero's rails) ---------- */

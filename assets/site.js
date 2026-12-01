@@ -217,6 +217,7 @@
   addEventListener('pageshow', (e) => {                         // back/forward cache
     if (!e.persisted) return;
     leaving = false;
+    closeMenu(true);
     const c = $('.curtain');
     if (c && hasGsap) { gsap.set($$('.curtain i'), { scaleY: 0 }); c.style.visibility = 'hidden'; c.style.pointerEvents = 'none'; }
   });
@@ -229,7 +230,11 @@
     if (!href || href[0] === '#' || a.target === '_blank' || a.hasAttribute('download') || /^(mailto:|tel:|https?:|blob:)/.test(href)) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    closeMenu(true);
+    /* tapping the page you are already on just closes the menu (no reload) */
+    const norm = (p) => p.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    const u = new URL(a.href, location.href);
+    if (u.origin === location.origin && norm(u.pathname) === norm(location.pathname) && !u.hash) { closeMenu(); return; }
+    /* the menu stays open under the curtain, so it never flashes the old page before the wipe */
     leave(a.href);
   });
 

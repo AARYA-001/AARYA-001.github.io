@@ -181,7 +181,14 @@
   @media (max-width: 767px) {
     :root { --u: calc(100vw / 1000); }
     .frame { top: 38%; }
-    .eyebrow, .kicker, .tag, .counter { display: none; }
+    /* phone: fit the hero to the visible screen (the browser bar takes space), and show the small text lines at readable sizes */
+    .view { height: 100svh; }
+    .eyebrow { left: auto; right: calc(281 * var(--u)); top: calc(89.1 * var(--u)); font-size: 10px; letter-spacing: .02em; }
+    .kicker  { top: calc(138.7 * var(--u)); font-size: 10px; letter-spacing: .02em; }
+    .tag     { top: calc(488 * var(--u)); font-size: 9.5px; white-space: normal; width: 12.5em; line-height: 1.25; }
+    .counter { left: auto; right: calc(281 * var(--u) + 12px); top: calc(640 * var(--u)); text-align: right; }
+    .counter .t { font-size: 10px; line-height: 14px; white-space: nowrap; }
+    .counter .dot { left: auto; right: 2px; top: -12px; }
     /* phone: keep the nav links reachable, as a small centred row under the logo */
     .links { left: 50%; top: 34px; gap: 4px; font-size: 11px; transform: translateX(-50%); }
     .links li:nth-child(n) { left: 0; }
@@ -192,6 +199,7 @@
     .book svg { width: 8px; height: 8px; margin-top: 1px; }
     .foot .rule { left: 20px; right: 20px; bottom: 50px; }
     .fb { bottom: 21px; font-size: 10px; }
+    @media (max-width: 359px) { .fb { font-size: 9px; } }
     .loc { left: 20px; } .copy { right: 20px; }
     .scroll-cue { left: 50%; gap: 5px; }
     .scroll-cue svg { width: 7px; height: 8px; }
