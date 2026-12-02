@@ -346,8 +346,18 @@ const canvas = $('canvas.gl'), counter = $('.counter');
 const progress = { value: 0 };
 
 const PIN_VH  = (w) => (w < 768 ? 2.5 : 6);
-const pinLen  = () => innerHeight * PIN_VH(innerWidth);
-const partLen = () => pinLen() * 0.45 + innerHeight * 0.5;
+/* VH = the screen height the layout is built for. It only changes on a real resize or rotation,
+   never when a phone browser's address bar slides in or out. */
+let VH = innerHeight;
+const pinLen  = () => VH * PIN_VH(innerWidth);
+const partLen = () => pinLen() * 0.45 + VH * 0.5;
+/* fullH = the tallest the screen gets (address bar hidden). The page must be at least that tall,
+   or the end of the scroll animation becomes unreachable once the bar slides away. */
+const lvhProbe = document.createElement('div');
+lvhProbe.className = 'lvh-probe';
+lvhProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+document.body.append(lvhProbe);
+const fullH = () => Math.max(VH, lvhProbe.offsetHeight);
 
 /* ---------- real DOM grid ---------- */
 PROJECTS.slice(0, GRID_N).forEach((p, i) => {
@@ -366,7 +376,7 @@ $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDef
 
 /* ---------- layout (section height is computed, never hard-coded) ---------- */
 function layout() {
-  const iw = innerWidth, ih = innerHeight;
+  const iw = innerWidth, ih = VH;
   if (reduce) {
     work.style.top = ih + 'px';
     const h = ih + work.offsetHeight + iw * 50 / 1440;
@@ -376,7 +386,7 @@ function layout() {
   }
   const gridTop = iw < 768 ? ih * 0.3 : ih * 374 / 825;
   work.style.top = gridTop + 'px';
-  const stageH = Math.max(ih, gridTop + work.offsetHeight + iw * 50 / 1440);
+  const stageH = Math.max(ih, fullH(), gridTop + work.offsetHeight + iw * 50 / 1440);
   stage.style.setProperty('--stage-h', stageH + 'px');
   section.style.height = (ih * PIN_VH(iw) + stageH) + 'px';
 }
@@ -680,13 +690,23 @@ function frame(dt) {
    Scroll engine + intro
    ============================================================ */
 let pin;
+/* When a phone's address bar slides away the screen gets taller, so the page ends sooner than the
+   animation was planned for and the grid would stop half faded. Measure the scroll room the page
+   really has right now and finish the animation by the real bottom. (Same as st.progress whenever
+   there is enough room, so desktop is unchanged.) */
+function pinProgress(st) {
+  const len = st.end - st.start;
+  const room = document.documentElement.scrollHeight - innerHeight - st.start;
+  const eff = Math.max(1, Math.min(len, room));
+  return clamp(0, 1, (st.scroll() - st.start) / eff);
+}
 function initScroll() {
   pin = ScrollTrigger.create({
     trigger: section, start: 'top top', end: () => '+=' + pinLen(),
     pin: stage, pinSpacing: false, anticipatePin: 1, invalidateOnRefresh: true,
-    onUpdate: (st) => { progress.value = st.progress; },
+    onUpdate: (st) => { progress.value = pinProgress(st); },
   });
-  progress.value = pin.progress;
+  progress.value = pinProgress(pin);
 
   /* line parting: separate scrubbed timeline (portrait rides .line-top, counter rides .line-bottom) */
   gsap.timeline({
@@ -699,7 +719,7 @@ function initScroll() {
     .to('.rails, .eyebrow, .foot .rule, .loc, .copy', { opacity: 0, duration: 0.3 }, 0);
 
   ScrollTrigger.addEventListener('refreshInit', layout);
-  ScrollTrigger.addEventListener('refresh', () => { progress.value = pin.progress; });
+  ScrollTrigger.addEventListener('refresh', () => { progress.value = pinProgress(pin); });
 }
 
 function intro() {
@@ -716,8 +736,8 @@ function intro() {
 /* ---------- resize ---------- */
 let rw = innerWidth, rh = innerHeight, rt;
 function onResize() {
-  if (innerWidth < 768 && innerWidth === rw && Math.abs(innerHeight - rh) < 150) return; // mobile URL bar
-  rw = innerWidth; rh = innerHeight;
+  if (innerWidth < 768 && innerWidth === rw && Math.abs(innerHeight - rh) < 150) { if (pin) progress.value = pinProgress(pin); return; } // mobile URL bar: no re-layout, but keep the animation's end reachable
+  rw = innerWidth; rh = innerHeight; VH = innerHeight;
   layout();
   ScrollTrigger.refresh();   // un-pins and re-measures, so the stage has its new width...
   resizeRenderer();          // ...before the canvas / camera are sized from it
@@ -733,11 +753,12 @@ async function boot() {
     new Promise((res) => setTimeout(res, 3000)),
   ]).catch(() => {});
 
+  VH = innerHeight;
   if (reduce) {                                    // static hero, grid follows below it
     document.documentElement.classList.remove('intro');
     grid.style.setProperty('--line', 1); grid.style.setProperty('--dom', 1);
     layout();
-    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { VH = innerHeight; layout(); }, 120); });
     return;
   }
 
