@@ -23,7 +23,7 @@
 
 <style>
   :root {
-    --bg: #ff0808;
+    --bg: #dc0500;
     --fg: #f5f3ef;
     /* 1 design px of the hero frame (1440 x 825). */
     --u: min(calc(100vw / 1440), calc(100vh / 825));
@@ -272,7 +272,7 @@
         <div class="line-top">
           <p class="t kicker">INDEPENDENT DESIGNER &amp; DEVELOPER</p>
           <h1 class="word" aria-label="HEY, I'M AARYA'">HEY, I'M</h1>
-          <div class="portrait"><img src="assets/photo.jpg" alt="" width="139" height="134"></div>
+          <div class="portrait"><img src="assets/photo.jpg?v=2" alt="" width="139" height="134"></div>
         </div>
 
         <div class="line-bottom">
@@ -478,7 +478,7 @@ function makeTexture(src) {
   const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
   const ctx = cv.getContext('2d');
   const paint = (img) => {
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#ff0808';
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#dc0500';
     ctx.fillRect(0, 0, TW, TH);
     if (!img) return;
     const s = Math.max(TW / img.naturalWidth, TH / img.naturalHeight);

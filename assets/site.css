@@ -10,7 +10,7 @@
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); }
 
 :root {
-  --bg: #ff0808;
+  --bg: #dc0500;
   --fg: #f5f3ef;
   --ink: #0d0505;
   --hair: rgba(245, 243, 239, .28);
