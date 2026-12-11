@@ -127,7 +127,7 @@
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=3"></script>
 <script>
 (function () {
   const { $, $$, pad2, ARROW } = Site;
@@ -147,15 +147,17 @@
     { name: 'Project 09', cat: 'Development', year: '2024', img: 'assets/projects/9.jpg', href: '#' },
   ];
 
+  /* smaller copies of the project images (640 / 960 / 1280 px wide) so the page loads faster */
+  const W = (src, w) => src.replace(/assets\/projects\/(\d+)\.jpg$/, 'assets/projects/w/$1-' + w + '.jpg');
   const track = $('.hs-track'), list = $('.idx-list');
   PROJECTS.forEach((p, i) => {
     const n = pad2(i + 1);
     track.insertAdjacentHTML('beforeend',
-      `<a class="card" href="${p.href}"><div class="media"><img src="${p.img}" alt="${p.name}" decoding="async" draggable="false"><span class="view">VIEW</span></div>` +
+      `<a class="card" href="${p.href}"><div class="media"><img src="${W(p.img, 1280)}" srcset="${W(p.img, 640)} 640w, ${W(p.img, 960)} 960w, ${W(p.img, 1280)} 1280w" sizes="(max-width: 1023px) 125vw, (max-width: 1700px) 54vw, 905px" alt="${p.name}" decoding="async"${i > 2 ? ' loading="lazy"' : ''} draggable="false"><span class="view">VIEW</span></div>` +
       `<div class="meta"><span class="n">${n}</span><h3>${p.name}</h3><span class="cat">${p.cat} · ${p.year}</span></div></a>`);
     list.insertAdjacentHTML('beforeend',
       `<a class="row" href="${p.href}"><span class="r-n">${n}</span><span class="r-name">${p.name}</span><span class="r-cat">${p.cat}</span><span class="r-yr">${p.year}</span>` +
-      `<span class="r-arr">${ARROW}</span><span class="r-thumb"><img src="${p.img}" alt="" loading="lazy" decoding="async"></span></a>`);
+      `<span class="r-arr">${ARROW}</span><span class="r-thumb"><img src="${W(p.img, 640)}" alt="" loading="lazy" decoding="async"></span></a>`);
   });
   $('.hs-count span').textContent = '/ ' + pad2(PROJECTS.length);
   $('.cue').firstChild.textContent = pad2(PROJECTS.length) + ' projects · Scroll ';

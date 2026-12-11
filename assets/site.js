@@ -181,6 +181,22 @@
   /* ====================================================================
      Page transition: cream bars wipe over the page, then we navigate.
      ==================================================================== */
+  /* ---------- warm the cache: fetch the other pages quietly, so a tap loads from memory ---------- */
+  const warmed = new Set();
+  const saver = () => { const c = navigator.connection; return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))); };
+  function warm(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (u.origin !== location.origin || u.href.split('#')[0] === location.href.split('#')[0] || warmed.has(u.pathname)) return;
+      warmed.add(u.pathname);
+      fetch(u.href, { credentials: 'same-origin', priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => {});
+    } catch (e) { /* never block the page */ }
+  }
+  Site.warm = warm;
+  const hint = (e) => { const a = e.target.closest && e.target.closest('a'); if (a && !saver()) warm(a.href); };
+  document.addEventListener('pointerover', hint, { passive: true });
+  document.addEventListener('touchstart', hint, { passive: true });
+
   let leaving = false;
   function leave(url) {
     if (leaving) return;
@@ -193,9 +209,15 @@
     if (ct) { ct.textContent = dest && dest.key !== 'home' ? dest.label : 'AARYA®'; gsap.set(ct, { autoAlpha: 0, y: 30 }); }
     c.style.visibility = 'visible'; c.style.pointerEvents = 'auto';
     gsap.set(bars, { scaleY: 0, transformOrigin: '50% 100%' });
-    gsap.to(bars, { scaleY: 1, duration: .5, ease: 'expo.inOut', stagger: { each: .035, from: 'start' }, onComplete: () => { location.href = url; } });
-    if (ct) gsap.to(ct, { autoAlpha: 1, y: 0, duration: .5, delay: .12, ease: 'expo.out' });
-    setTimeout(() => { location.href = url; }, 1500);           // safety net (background tabs throttle GSAP)
+    let go = false;
+    const nav = () => { if (go) return; go = true; location.href = url; };
+    gsap.to(bars, {
+      scaleY: 1, duration: .32, ease: 'expo.inOut', stagger: { each: .02, from: 'start' },
+      onUpdate() { if (this.progress() > .7) nav(); },           // start loading the next page before the wipe has finished
+      onComplete: nav,
+    });
+    if (ct) gsap.to(ct, { autoAlpha: 1, y: 0, duration: .3, delay: .06, ease: 'expo.out' });
+    setTimeout(nav, 900);                                        // safety net (background tabs throttle GSAP)
   }
 
   function lift() {
@@ -206,12 +228,12 @@
     gsap.set(bars, { scaleY: 1, transformOrigin: '50% 0%' });
     c.style.visibility = 'visible'; c.style.pointerEvents = 'none';
     const ct = $('.curtain .ct');
-    if (ct) gsap.to(ct, { autoAlpha: 0, y: -24, duration: .35, delay: .05, ease: 'power2.in' });
+    if (ct) gsap.to(ct, { autoAlpha: 0, y: -24, duration: .25, delay: .02, ease: 'power2.in' });
     gsap.to(bars, {
-      scaleY: 0, duration: .75, ease: 'expo.inOut', stagger: { each: .045, from: 'start' }, delay: .15,
+      scaleY: 0, duration: .5, ease: 'expo.inOut', stagger: { each: .03, from: 'start' }, delay: .04,
       onComplete: () => { c.style.visibility = 'hidden'; },
     });
-    gsap.delayedCall(.5, () => Site.introTL.play());
+    gsap.delayedCall(.3, () => Site.introTL.play());
   }
 
   addEventListener('pageshow', (e) => {                         // back/forward cache
@@ -337,7 +359,7 @@
 
     await Promise.race([
       Promise.all([document.fonts.load('100px Anton'), document.fonts.load('500 14px Inter')]),
-      new Promise((r) => setTimeout(r, 1200)),
+      new Promise((r) => setTimeout(r, 800)),
     ]).catch(() => {});
 
     $$('[data-split]').forEach((el) => { if (el.dataset.split === 'words') Site.splitWords(el); else Site.splitChars(el); });
@@ -346,6 +368,7 @@
     booted = true;
     ScrollTrigger.refresh();
     lift();
+    if (!saver()) (window.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => PAGES.forEach((p) => warm(p.href)), { timeout: 2500 });
   }
 
   setTimeout(() => document.documentElement.classList.add('safe'), 3500);   // failsafe: never leave the page covered

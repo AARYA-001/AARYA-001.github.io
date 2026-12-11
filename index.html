@@ -778,5 +778,19 @@ async function boot() {
 }
 boot();
 </script>
+<script>
+/* quiet cache warm-up for the inner pages (no visual change): starts a few seconds after the hero has settled, one file at a time, skipped on Save-Data / 2G */
+addEventListener('load', () => setTimeout(() => {
+  const c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+  const list = ['work', 'services', 'about', 'contact', 'book',
+    'assets/site.css?v=2', 'assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js', 'assets/site.js?v=3',
+    'assets/fonts/anton-latin-400-normal.woff2', 'assets/fonts/inter-latin-400-normal.woff2',
+    'assets/fonts/inter-latin-500-normal.woff2', 'assets/fonts/inter-latin-600-normal.woff2'];
+  let i = 0;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  const next = () => { if (i >= list.length) return; fetch(list[i++], { priority: 'low' }).then((r) => r.arrayBuffer()).catch(() => {}).then(() => idle(next, { timeout: 1500 })); };
+  next();
+}, 2500));
+</script>
 </body>
 </html>
